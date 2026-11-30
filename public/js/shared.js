@@ -21,6 +21,32 @@ if (hdr) {
   window.addEventListener('resize', updateHeaderState, { passive: true });
 }
 
+/* 1b. Homepage: swap the large logo for the header logo on scroll
+   ------------------------------------------------ */
+const heroLogo = document.querySelector('.hero__logo-full');
+if (hdr && heroLogo) {
+  new IntersectionObserver(([entry]) => {
+    hdr.classList.toggle('is-hero-logo', entry.isIntersecting);
+  }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroLogo);
+
+  // Shift (in em, so it holds at any font size) that centers the two link groups as one
+  const centerLinks = () => {
+    const width = (side) => {
+      const links = hdr.querySelectorAll('.hdr__nav--' + side + ' .hdr__link');
+      const last = links[links.length - 1];
+      return last ? last.offsetLeft + last.offsetWidth - links[0].offsetLeft : 0;
+    };
+    const left = width('left'), right = width('right');
+    if (!left || !right) return;
+    const style = getComputedStyle(hdr.querySelector('.hdr__link'));
+    const trailing = parseFloat(style.letterSpacing) || 0;
+    hdr.style.setProperty('--hdr-shift', (left - right + trailing) / 2 / parseFloat(style.fontSize) + 'em');
+  };
+  centerLinks();
+  if (document.fonts) document.fonts.ready.then(centerLinks);
+  window.addEventListener('resize', centerLinks, { passive: true });
+}
+
 /* 2. Mobile sidebar
    ------------------------------------------------ */
 const hdrBurger  = document.getElementById('hdrBurger');
@@ -53,6 +79,33 @@ if (hdrBurger && mobSidebar) {
   });
 }
 
+/* 2b. Category bar: mark the section on screen and keep its link visible
+   ------------------------------------------------ */
+document.querySelectorAll('.menu-nav').forEach((nav) => {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  let current = null, queued = false;
+  const update = () => {
+    queued = false;
+    if (!nav.offsetParent) return;
+    const line = nav.getBoundingClientRect().bottom + 80;
+    const reached = links.filter((a) => {
+      const section = document.getElementById(a.hash.slice(1));
+      return section && section.getBoundingClientRect().top <= line;
+    });
+    const next = reached[reached.length - 1] || null;
+    if (next === current) return;
+    if (current) current.removeAttribute('aria-current');
+    current = next;
+    if (!current) return;
+    current.setAttribute('aria-current', 'true');
+    nav.scrollTo({ left: current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  update();
+});
+
 /* 3. Gallery drag-to-scroll
    ------------------------------------------------ */
 const galTrack = document.getElementById('galTrack');
@@ -64,7 +117,8 @@ if (galTrack) {
   function updateProgress() {
     if (!galFill) return;
     const max = galTrack.scrollWidth - galTrack.clientWidth;
-    if (max <= 0) return;
+    galFill.parentElement.style.visibility = max > 1 ? '' : 'hidden';
+    if (max <= 1) return;
     const pct   = galTrack.scrollLeft / max;
     const fillW = Math.max(20, (galTrack.clientWidth / galTrack.scrollWidth) * 100);
     const travel = 100 - fillW;
@@ -93,6 +147,7 @@ if (galTrack) {
     if (hasDragged) { e.preventDefault(); e.stopPropagation(); }
   }, true);
   updateProgress();
+  window.addEventListener('resize', updateProgress, { passive: true });
 }
 
 /* 4. Custom cursor (desktop + fine pointer only)
@@ -129,6 +184,8 @@ document.querySelectorAll('a[href]').forEach(link => {
   const href = link.getAttribute('href');
   if (!href || href.startsWith('#') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('http')) return;
   link.addEventListener('click', (e) => {
+    const target = new URL(href, window.location.href);
+    if (target.hash && target.pathname === window.location.pathname) return;
     e.preventDefault();
     document.body.classList.add('is-leaving');
     const nextUrl = new URL(href, window.location.origin);

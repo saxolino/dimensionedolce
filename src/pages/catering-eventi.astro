@@ -755,7 +755,7 @@ const page = await fetchSanity<any>(cateringPageQuery, preview);
         <div class="process-block__info process-block__info--dark rv">
           <h3 class="process-block__title rv rv-d1">{page?.serviceBlocks?.[0]?.title || 'Colazioni Aziendali'}</h3>
           <p class="process-block__text rv rv-d2">
-            {page?.serviceBlocks?.[0]?.text || "Brioche, cornetti, mignon e caffe' di torrefazione per iniziare la giornata con gusto. Servizio completo con allestimento e ritiro."}
+            {page?.serviceBlocks?.[0]?.text || "Brioche, cornetti, mignon e caffè per iniziare la giornata con gusto. Servizio completo con allestimento e ritiro."}
           </p>
         </div>
         <div class="process-block__photo" style="background-image: url('/assets/img/products/01_Croissant_crema_e_frutti_rossi.webp');"></div>
@@ -802,9 +802,9 @@ const page = await fetchSanity<any>(cateringPageQuery, preview);
       <p class="cta-section__text rv rv-d1">
         {page?.ctaText || "Contattaci per un preventivo gratuito. Ti aiuteremo a creare il menu' dolce perfetto per il tuo evento."}
       </p>
-      <a href={page?.ctaButtonUrl || 'mailto:info@dimensionedolce.it'} class="cta-btn rv rv-d2">{page?.ctaButtonText || 'Richiedi un Preventivo'}</a>
+      <a href={page?.ctaButtonUrl || 'tel:+390735363323'} class="cta-btn rv rv-d2">{page?.ctaButtonText || 'Richiedi un Preventivo'}</a>
       <div class="cta-section__contacts rv rv-d3">
-        <a href="tel:+390733123456">0733 123 456</a> &nbsp;&mdash;&nbsp; <a href="mailto:info@dimensionedolce.it">info@dimensionedolce.it</a>
+        <a href="tel:+390735363323">+39 0735 363323</a>
       </div>
     </section>
 

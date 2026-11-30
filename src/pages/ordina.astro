@@ -1,6 +1,11 @@
 ---
 import { fetchSanity } from '../lib/sanity';
 import { menuPageQuery } from '../lib/queries';
+import { menuSections } from '../lib/menu';
+
+// Gli ordini non vengono ancora inviati a nessuno: la pagina resta nascosta finché non c'è un sistema attivo.
+const ORDERS_ENABLED: boolean = false;
+if (!ORDERS_ENABLED) return Astro.redirect('/menu', 302);
 
 const preview = Astro.cookies.get('__sanity_preview')?.value === 'true' || Astro.url.searchParams.has('sanity-preview-perspective');
 const page = await fetchSanity<any>(menuPageQuery, preview);
@@ -13,106 +18,27 @@ type Item = {
 };
 type Section = { title: string; layout: 'products' | 'gelato'; items: Item[] };
 
-const FALLBACK: Section[] = [
-  {
-    title: 'Colazione', layout: 'products', items: [
-      { name: 'Croissant', description: 'Sfoglia dorata, lievitazione di 48 ore, burro francese AOP.',
-        image: '/assets/img/products/01_Croissant_crema_e_frutti_rossi.webp', badge: 'Iconico',
-        variants: [
-          { name: 'Crema e frutti rossi', price: 3.0 },
-          { name: 'Pistacchio', price: 3.5 },
-          { name: 'Cioccolato', price: 3.2 },
-          { name: 'Crema vaniglia', price: 2.8 },
-        ]},
-      { name: 'Brioche Scanalata', description: 'Impasto soffice al burro, lievitazione naturale, farcitura a scelta.',
-        image: '/assets/img/products/02_Brioche_scanalata_con_crema.webp',
-        variants: [
-          { name: 'Crema Vaniglia', price: 2.8 },
-          { name: 'Pistacchio', price: 3.0 },
-          { name: 'Cioccolato', price: 2.9 },
-        ]},
-      { name: 'Pain au Chocolat', description: 'Sfogliatura a spirale, cuore di cioccolato fondente Valrhona.',
-        image: '/assets/img/products/04_Pain_au_chocolat_spirale.webp',
-        variants: [{ name: 'Classico', price: 3.2 }]},
-      { name: 'Bomboloni', description: 'Fritti a mano e zuccherati al momento.',
-        image: '/assets/img/products/03_Bomboloni_allo_zucchero.webp',
-        variants: [
-          { name: 'Naturale', price: 2.5 },
-          { name: 'Crema', price: 2.8 },
-          { name: 'Nutella', price: 2.8 },
-          { name: 'Marmellata', price: 2.8 },
-        ]},
-      { name: 'Cruffin ai Frutti di Bosco', description: 'Incontro tra croissant e muffin, farcito con composta ai frutti di bosco.',
-        image: '/assets/img/products/05_Cruffin_ai_frutti_di_bosco.webp',
-        variants: [{ name: 'Classico', price: 3.5 }]},
-    ]
-  },
-  {
-    title: 'Monoporzioni', layout: 'products', items: [
-      { name: "Limone Trompe-l'oeil", description: 'Mousse al limone e basilico, cuore di gelee agli agrumi, glassa gialla a specchio.',
-        image: '/assets/img/products/09_Limone_trompe_loeil.webp', variants: [{ name: 'Monoporzione', price: 7.0 }]},
-      { name: 'Pera al Cioccolato', description: 'Mousse al cioccolato fondente, insert di pera Williams, biscotto alle noci.',
-        image: '/assets/img/products/10_Pera_al_cioccolato.webp', variants: [{ name: 'Monoporzione', price: 6.5 }]},
-      { name: "Pera Trompe-l'oeil", description: 'Mousse alla pera e vaniglia, cuore di caramello al burro salato, glassa realistica.',
-        image: '/assets/img/products/11_Pera_trompe_loeil.webp', variants: [{ name: 'Monoporzione', price: 7.0 }]},
-      { name: 'Tulipano alla Pesca', description: "Mousse alla pesca e fiori d'arancio, biscotto alla mandorla, petalo dipinto a mano.",
-        image: '/assets/img/products/12_Tulipano_pesca.webp', variants: [{ name: 'Monoporzione', price: 7.5 }]},
-      { name: 'Cupola Rossa al Cioccolato', description: 'Mousse al cioccolato, glassa rossa lucida a specchio, base brownie fondente.',
-        image: '/assets/img/products/13_Cupola_rossa_in_cioccolato.webp', variants: [{ name: 'Monoporzione', price: 7.0 }]},
-      { name: 'Tiramisu', description: 'Savoiardi imbevuti nel nostro caffè, crema al mascarpone fresco, cacao Valrhona.',
-        image: '/assets/img/products/14_Tiramisu_monoporzione.webp', variants: [{ name: 'Monoporzione', price: 6.0 }]},
-      { name: 'Tarte au Citron Meringuée', description: 'Frolla al burro, crema al limone vellutata, meringa italiana fiammeggiata.',
-        image: '/assets/img/products/15_Tarte_au_citron_meringuee.webp', variants: [{ name: 'Monoporzione', price: 6.5 }]},
-      { name: "Tartina Mango e Foglia d'Oro", description: "Mousse esotica al mango e passion fruit, base croccante, foglia d'oro alimentare.",
-        image: '/assets/img/products/16_Tartina_mango_foglia_doro.webp', variants: [{ name: 'Monoporzione', price: 8.0 }]},
-      { name: 'Trancio Tre Cioccolati', description: 'Tre strati di mousse fondente, latte e bianco su biscotto croccante al cacao.',
-        image: '/assets/img/products/17_Trancio_tre_cioccolati.webp', variants: [{ name: 'Monoporzione', price: 6.0 }]},
-      { name: "Monoporzione all'Albicocca", description: "Mousse all'albicocca, insert alla vaniglia Bourbon, glassa arancione brillante.",
-        image: '/assets/img/products/18_Monoporzione_albicocca.webp', variants: [{ name: 'Monoporzione', price: 6.5 }]},
-      { name: 'Choux alla Crema', description: 'Pasta choux croccante, crema leggera alla vaniglia, finitura al cioccolato.',
-        image: '/assets/img/products/20_Choux_alla_crema.webp', variants: [{ name: 'Monoporzione', price: 5.5 }]},
-    ]
-  },
-  {
-    title: 'Gelateria', layout: 'gelato', items: [
-      { name: 'Pistacchio di Bronte DOP', description: 'Pasta pura di pistacchio siciliano, tostato e macinato a pietra. Intensità verde, note terrose.',
-        image: '', variants: [], gelatoColor: '#BBC25C', gelatoKicker: 'Sicilia' },
-      { name: 'Amarena e Fior di Latte', description: "Crema al latte fresco con variegatura di amarene sciroppate. Equilibrio dell'acidulo.",
-        image: '', variants: [], gelatoColor: '#C06080', gelatoKicker: 'Tradizione' },
-      { name: 'Albicocca', description: 'Sorbetto di albicocche del Vesuvio al punto di maturazione. Dolcezza naturale.',
-        image: '', variants: [], gelatoColor: '#F4A858', gelatoKicker: 'Stagionale' },
-      { name: 'Vaniglia del Madagascar', description: 'Baccelli interi in infusione. La nostra crema classica, densa e profumata.',
-        image: '', variants: [], gelatoColor: '#F0E4C8', gelatoKicker: 'Signature' },
-      { name: 'Lampone', description: 'Sorbetto ai lamponi freschi, nessun aroma aggiunto. Colore e gusto vividi.',
-        image: '', variants: [], gelatoColor: '#D4344B', gelatoKicker: 'Sorbetto' },
-      { name: 'Limone di Sorrento', description: 'Sorbetto al limone IGP, scorza e succo. Fresco, pulito, dissetante.',
-        image: '', variants: [], gelatoColor: '#F0D84A', gelatoKicker: 'IGP' },
-    ]
-  }
-];
+const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
-function normalizeItem(it: any): Item {
-  const variants: Variant[] = (it.variants && Array.isArray(it.variants) && it.variants.length > 0)
-    ? it.variants.map((v: any) => ({ name: v.name || 'Standard', price: Number(v.price) || 0 }))
-    : [{ name: 'Standard', price: parseFloat(String(it.price || '0').replace(/[^\d.]/g, '')) || 0 }];
-  return {
-    name: it.name || '',
-    description: it.description || '',
-    badge: it.badge || undefined,
-    image: it.image?.asset?.url || '',
-    variants,
-    gelatoColor: it.gelatoColor || undefined,
-    gelatoKicker: it.gelatoKicker || undefined,
-  };
-}
-
-const sections: Section[] = (page?.sections && page.sections.length > 0)
-  ? page.sections.map((s: any) => ({
-      title: s.title || 'Sezione',
-      layout: (s.layout === 'gelato' ? 'gelato' : 'products') as 'gelato' | 'products',
-      items: (s.items || []).map(normalizeItem),
-    }))
-  : FALLBACK;
+// Ordinabili: le sezioni "Ordinabile online" (solo prodotti con prezzo). Il gelato è solo informativo.
+const sections: Section[] = menuSections(page)
+  .filter((s) => s.orderable || s.layout === 'gelato')
+  .map((s) => {
+    const layout = s.layout === 'gelato' ? 'gelato' as const : 'products' as const;
+    const items: Item[] = s.items.map((it) => ({
+      name: it.name,
+      description: it.description || '',
+      badge: it.badge,
+      image: it.image,
+      variants: it.variants?.length
+        ? it.variants
+        : it.price !== undefined ? [{ name: capitalize(it.unit || 'Standard'), price: it.price }] : [],
+      gelatoColor: it.gelatoColor,
+      gelatoKicker: it.gelatoKicker,
+    }));
+    return { title: s.title, layout, items: layout === 'gelato' ? items : items.filter((it) => it.variants.length > 0) };
+  })
+  .filter((s) => s.items.length > 0);
 
 const lightTextOnGelato = (hex?: string) => {
   if (!hex) return false;
@@ -126,7 +52,7 @@ const lightTextOnGelato = (hex?: string) => {
 };
 
 const seoTitle = page?.seoTitle || 'Ordina online | Dimensione Dolce';
-const seoDescription = page?.seoDescription || 'Componi la tua selezione e ritira in pasticceria. Croissant, monoporzioni, gelato artigianale preparati ogni giorno.';
+const seoDescription = page?.seoDescription || 'Componi la tua selezione e ritira in pasticceria. Paste e gelato artigianale preparati ogni giorno.';
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -326,6 +252,8 @@ const seoDescription = page?.seoDescription || 'Componi la tua selezione e ritir
     .order__success{padding:60px 24px}
   }
 </style>
+  <style is:inline>h1, h2, h3, h4 { text-wrap: balance; } p, dd, li { text-wrap: pretty; }</style>
+  <script is:inline src="/js/typography.js" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -343,7 +271,7 @@ const seoDescription = page?.seoDescription || 'Componi la tua selezione e ritir
 <section class="hero">
   <div class="hero__kicker">La carta</div>
   <h1 class="hero__title">Il nostro <em>menu</em></h1>
-  <p class="hero__lede">Scegli le tue preferite, personalizza con le varianti, porta a casa il gusto di Dimensione Dolce.</p>
+  <p class="hero__lede">Scegli le tue preferite e porta a casa il gusto di Dimensione Dolce.</p>
 </section>
 
 {sections.map((sec, si) => (

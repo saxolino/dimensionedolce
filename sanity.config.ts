@@ -28,7 +28,6 @@ export default defineConfig({
           { route: '/ordina', type: 'menuPage' },
           { route: '/chi-siamo', type: 'aboutPage' },
           { route: '/catering-eventi', type: 'cateringPage' },
-          { route: '/contatti', type: 'contactPage' },
           { route: '/spedizioni-faq', type: 'faqPage' },
         ]),
         locations: {
@@ -44,7 +43,7 @@ export default defineConfig({
             }),
           }),
           cateringPage: singletonLocation('Catering & Eventi', '/catering-eventi'),
-          contactPage: singletonLocation('Contatti', '/contatti'),
+          contactPage: singletonLocation('Contatti', '/chi-siamo#contattaci'),
           faqPage: singletonLocation('Spedizioni & FAQ', '/spedizioni-faq'),
           siteSettings: defineLocations({
             select: { title: '_id' },
@@ -54,7 +53,7 @@ export default defineConfig({
                 { title: 'Menu', href: '/menu' },
                 { title: 'Chi Siamo', href: '/chi-siamo' },
                 { title: 'Catering & Eventi', href: '/catering-eventi' },
-                { title: 'Contatti', href: '/contatti' },
+                { title: 'Contatti', href: '/chi-siamo#contattaci' },
               ],
             }),
           }),

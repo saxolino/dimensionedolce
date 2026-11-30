@@ -1,13 +1,21 @@
 ---
+import { CONTACT } from '../data/contact';
+import { SITE_URL, ldJson } from '../lib/seo';
 import { VisualEditing } from '@sanity/astro/visual-editing';
 
 interface Props {
   title: string;
   description: string;
   preview?: boolean;
+  /** La pagina apre con il logo grande: quello nell'header resta nascosto finché si vede. */
+  heroLogo?: boolean;
+  /** Dati strutturati (schema.org) della pagina. */
+  jsonLd?: object[];
 }
 
-const { title, description, preview = false } = Astro.props;
+const { title, description, preview = false, heroLogo = false, jsonLd = [] } = Astro.props;
+const canonical = `${SITE_URL}${Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')}`;
+const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
 ---
 <!DOCTYPE html>
 <html lang="it">
@@ -16,11 +24,30 @@ const { title, description, preview = false } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {preview && <meta name="robots" content="noindex">}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dimensione Dolce">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={shareImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dimensione Dolce">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/icon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+  <meta name="theme-color" content="#2C2322">
+  {jsonLd.length > 0 && <script is:inline type="application/ld+json" set:html={ldJson(jsonLd)} />}
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/shared.css">
 </head>
 <body>
@@ -28,16 +55,18 @@ const { title, description, preview = false } = Astro.props;
   <div class="cursor-dot" id="cursorDot"></div>
 
   <!-- HEADER -->
-  <header class="hdr" id="hdr">
+  <header class:list={['hdr', heroLogo && 'is-hero-logo']} id="hdr">
     <div class="hdr__inner">
       <nav class="hdr__nav hdr__nav--left">
-        <a href="/chi-siamo" class="hdr__link">Chi Siamo</a>
+        <a href="/menu" class="hdr__link">Menu</a>
+        <a href="/chi-siamo#maestri" class="hdr__link">I maestri</a>
       </nav>
-      <a href="/" class="hdr__logo">
-        <img src="/assets/img/logo-dimensione-dolce-light.png" alt="Dimensione Dolce" class="hdr__logo-img">
+      <a href="/" class="hdr__logo" aria-label="Dimensione Dolce, home">
+        <img src="/assets/img/logo-dimensione-dolce-light.png" alt="Dimensione Dolce" class="hdr__logo-img" width="176" height="119">
       </a>
       <nav class="hdr__nav hdr__nav--right">
-        <a href="/contatti" class="hdr__link">Contatti</a>
+        <a href="/chi-siamo#dove-siamo" class="hdr__link">Dove siamo</a>
+        <a href="/chi-siamo#contattaci" class="hdr__link">Contattaci</a>
       </nav>
       <button class="hdr__burger" id="hdrBurger" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -50,17 +79,19 @@ const { title, description, preview = false } = Astro.props;
   <div class="mob-overlay" id="mobOverlay"></div>
   <nav class="mob-sidebar" id="mobSidebar">
     <div class="mob-sidebar__header">
-      <img src="/assets/img/logo-dimensione-dolce-light.png" alt="Dimensione Dolce" class="mob-sidebar__brand-img">
+      <a href="/" aria-label="Dimensione Dolce, home"><img src="/assets/img/logo-dimensione-dolce-light.png" alt="" class="mob-sidebar__brand-img"></a>
       <button class="mob-sidebar__close" id="mobClose" aria-label="Chiudi menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="mob-sidebar__nav">
-      <a href="/chi-siamo" class="mob-sidebar__link">Chi Siamo</a>
-      <a href="/contatti" class="mob-sidebar__link">Contatti</a>
+      <a href="/menu" class="mob-sidebar__link">Menu</a>
+      <a href="/chi-siamo#maestri" class="mob-sidebar__link">I maestri</a>
+      <a href="/chi-siamo#dove-siamo" class="mob-sidebar__link">Dove siamo</a>
+      <a href="/chi-siamo#contattaci" class="mob-sidebar__link">Contattaci</a>
     </div>
     <div class="mob-sidebar__footer">
-      <a href="tel:+390212345678" class="mob-sidebar__contact">+39 02 1234567</a>
+      <a href={CONTACT.phoneHref} class="mob-sidebar__contact">{CONTACT.phone}</a>
       <a href="https://instagram.com/dimensionedolce" class="mob-sidebar__social" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         @dimensionedolce
@@ -73,14 +104,18 @@ const { title, description, preview = false } = Astro.props;
     <slot />
 
     <!-- FOOTER -->
-    <footer class="ftr" id="contatti">
+    <footer class="ftr">
       <div class="ftr__moon rv">
-        <img src="/assets/img/logo-sbaffo-green.png" alt="Dimensione Dolce">
+        <a href="/" aria-label="Dimensione Dolce, home"><img src="/assets/img/logo-sbaffo-green.png" alt="" width="331" height="293" loading="lazy"></a>
       </div>
       <nav class="ftr__nav rv rv-d1">
-        <a href="/chi-siamo">Chi Siamo</a>
+        <a href="/menu">Menu</a>
         <span class="ftr__nav-sep">|</span>
-        <a href="/contatti">Contatti</a>
+        <a href="/chi-siamo#maestri">I maestri</a>
+        <span class="ftr__nav-sep">|</span>
+        <a href="/chi-siamo#dove-siamo">Dove siamo</a>
+        <span class="ftr__nav-sep">|</span>
+        <a href="/chi-siamo#contattaci">Contattaci</a>
       </nav>
       <a href="https://instagram.com/dimensionedolce" class="ftr__ig" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -95,12 +130,14 @@ const { title, description, preview = false } = Astro.props;
   </div>
 
   <script is:inline src="/js/shared.js" defer></script>
+  <script is:inline src="/js/typography.js" defer></script>
 
   <!-- Cookie Banner -->
   <div class="cookie-banner">
     <p class="cookie-banner__text">Questo sito utilizza solo cookie tecnici necessari al funzionamento. <a href="/cookie-policy">Maggiori informazioni</a></p>
     <button class="cookie-banner__btn">OK</button>
   </div>
-    <VisualEditing enabled={true} />
+    {/* Solo in anteprima dal CMS: i visitatori non scaricano l'editor. */}
+    <VisualEditing enabled={preview} />
 </body>
 </html>

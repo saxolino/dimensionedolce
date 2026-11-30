@@ -28,14 +28,15 @@ export const homePageQuery = `*[_type == "homePage"][0] {
 export const menuPageQuery = `*[_type == "menuPage"][0] {
   seoTitle, seoDescription,
   sections[] {
-    title, subtitle, bgVariant, layout,
+    title, subtitle, itemsTitle, note, layout, orderable,
     items[] {
-      name, description, price, badge,
+      name, description, price, unit, badge, hidden,
       variants[] { name, price },
       image { asset-> { url, metadata { dimensions } } },
       alt,
       gelatoColor, gelatoKicker
-    }
+    },
+    lists[] { title, items[] { name, description, price, hidden } }
   }
 }`;
 
