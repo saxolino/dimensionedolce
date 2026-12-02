@@ -7,8 +7,8 @@
    1. CSS Variables
    ============================================================ */
 :root {
-  --magenta: #E91E8C;
-  --magenta-dark: #C4177A;
+  --magenta: #BBC25C; /* accento: pistacchio */
+  --magenta-dark: #A3AA42;
   --pistacchio: #BBC25C;
   --pistacchio-scuro: #A3AA42;
   --cioccolato: #382E2C;
@@ -302,7 +302,7 @@ body.is-leaving {
 .mob-sidebar__nav { display: flex; flex-direction: column; padding: 24px; flex: 1; }
 
 .mob-sidebar__link {
-  font-family: var(--font-display); font-size: 22px; font-weight: 400;
+  font-family: var(--font-display); font-size: 27px; font-weight: 400;
   color: var(--bianco); padding: 16px 0; transition: color 0.3s;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
@@ -587,3 +587,15 @@ body.is-leaving {
   body { animation: none; }
   body.is-leaving { transition: none; }
 }
+
+/* Avviso immagini IA nel footer */
+.ftr__notes {
+  max-width: 560px;
+  margin: 18px auto 0;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--cioccolato);
+  opacity: 0.55;
+}
+.ftr__notes p + p { margin-top: 6px; }

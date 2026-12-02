@@ -738,6 +738,7 @@ const chefs: Chef[] = page?.chefs?.length
       position: relative;
       height: 440px;
       overflow: hidden;
+      border: 1px solid #d5d0ca;
       border-radius: 2px;
       background: var(--crema);
     }
@@ -821,8 +822,8 @@ const chefs: Chef[] = page?.chefs?.length
 
   <nav class="menu-nav" aria-label="Sezioni della pagina">
     <a class="menu-nav__link" href="#maestri">I maestri</a>
-    <a class="menu-nav__link" href="#dove-siamo">Dove siamo</a>
     <a class="menu-nav__link" href="#contattaci">Contattaci</a>
+    <a class="menu-nav__link" href="#dove-siamo">Dove siamo</a>
   </nav>
 
   <!-- ========== BENVENUTI ========== -->
@@ -855,25 +856,8 @@ const chefs: Chef[] = page?.chefs?.length
     </div>
   </section>
 
-  <!-- ========== DOVE SIAMO ========== -->
-  <section class="cs-contact cs-contact--white" id="dove-siamo">
-    <div class="cs-where">
-      <div class="cs-where__info">
-        <h2 class="cs-contact__title rv">Dove siamo</h2>
-        <p class="cs-contact__address rv rv-d1">{contact.street}<br>{contact.city}<br>{contact.country}</p>
-      </div>
-      <div class="cs-where__map" id="whereMap">
-        {/* L'immagine mostra la zona di Via San Giacomo: se cambia l'indirizzo va sostituita. */}
-        <img src="/assets/img/mappa-centobuchi.jpg" alt="Mappa della zona di Via San Giacomo a Centobuchi" width="900" height="780" loading="lazy">
-        <button class="cs-contact__btn" type="button" id="showMap" data-src={`https://www.google.com/maps?q=${mapQuery(contact)}&output=embed`}>Mostra la mappa</button>
-        <span class="cs-where__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
-      </div>
-    </div>
-    <p class="cs-contact__note" id="mapNote">La mappa interattiva viene caricata da Google.</p>
-  </section>
-
   <!-- ========== CONTATTACI ========== -->
-  <section class="cs-contact" id="contattaci">
+  <section class="cs-contact cs-contact--white" id="contattaci">
     <h2 class="cs-contact__title rv">Contattaci</h2>
     <dl class="cs-contact__list rv rv-d1">
       <div>
@@ -892,6 +876,23 @@ const chefs: Chef[] = page?.chefs?.length
     <div class="cs-contact__actions rv rv-d2">
       <a class="cs-contact__btn cs-contact__btn--call" href={contact.phoneHref}>Chiamaci</a>
     </div>
+  </section>
+
+  <!-- ========== DOVE SIAMO ========== -->
+  <section class="cs-contact" id="dove-siamo">
+    <div class="cs-where">
+      <div class="cs-where__info">
+        <h2 class="cs-contact__title rv">Dove siamo</h2>
+        <p class="cs-contact__address rv rv-d1">{contact.street}<br>{contact.city}<br>{contact.country}</p>
+      </div>
+      <div class="cs-where__map" id="whereMap">
+        {/* L'immagine mostra la zona di Via San Giacomo: se cambia l'indirizzo va sostituita. */}
+        <img src="/assets/img/mappa-centobuchi.jpg" alt="Mappa della zona di Via San Giacomo a Centobuchi" width="900" height="780" loading="lazy">
+        <button class="cs-contact__btn" type="button" id="showMap" data-src={`https://www.google.com/maps?q=${mapQuery(contact)}&output=embed`}>Mostra la mappa</button>
+        <span class="cs-where__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+      </div>
+    </div>
+    <p class="cs-contact__note" id="mapNote">La mappa interattiva viene caricata da Google.</p>
   </section>
 
   <script is:inline>

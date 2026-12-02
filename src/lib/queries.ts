@@ -28,7 +28,7 @@ export const homePageQuery = `*[_type == "homePage"][0] {
 export const menuPageQuery = `*[_type == "menuPage"][0] {
   seoTitle, seoDescription,
   sections[] {
-    title, subtitle, itemsTitle, note, layout, orderable,
+    title, subtitle, intro, itemsTitle, note, layout, orderable,
     items[] {
       name, description, price, unit, badge, hidden,
       variants[] { name, price },

@@ -45,9 +45,13 @@ function withIds(sections: MenuSection[]): MenuSection[] {
   }));
 }
 
+/** Nelle sezioni gelato un gusto compare solo quando ha una foto. */
+const onlyWithPhoto = (s: MenuSection): MenuSection =>
+  s.layout === 'gelato' ? { ...s, items: s.items.filter((item) => item.image) } : s;
+
 /** Sezioni dal CMS; se il CMS è vuoto, il menu locale in src/data/menu.ts. */
 export function menuSections(page: any): MenuSection[] {
-  if (!page?.sections?.length) return withIds(MENU);
+  if (!page?.sections?.length) return withIds(MENU.map(onlyWithPhoto));
   const used = new Set<string>();
   return withIds(page.sections.map((s: any, i: number) => {
     let id = slugify(stegaClean(s.title || ''), `sezione-${i + 1}`);
@@ -57,6 +61,7 @@ export function menuSections(page: any): MenuSection[] {
       id,
       title: s.title || '',
       subtitle: s.subtitle || undefined,
+      intro: s.intro || undefined,
       itemsTitle: s.itemsTitle || undefined,
       note: s.note || undefined,
       orderable: s.orderable === true,
@@ -77,7 +82,7 @@ export function menuSections(page: any): MenuSection[] {
         .map((l: any) => ({ title: l.title || '', items: (l.items || []).filter((it: any) => !it.hidden) }))
         .filter((l: any) => l.items.length > 0),
     };
-  }));
+  }).map(onlyWithPhoto));
 }
 
 /** Striscia della Home: tutti i prodotti del menu con una foto, in due righe, mescolando le sezioni. */

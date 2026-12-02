@@ -24,6 +24,8 @@ export type MenuSection = {
   id: string;
   title: string;
   subtitle?: string;
+  /** Frase sotto il sottotitolo (es. "solo alcune delle nostre creazioni"). */
+  intro?: string;
   /** Titolo sopra le card con foto. */
   itemsTitle?: string;
   items: MenuItem[];
@@ -41,6 +43,7 @@ export const MENU: MenuSection[] = [
     title: 'Pasticceria',
     orderable: true,
     subtitle: '€1.30 al pezzo · €32.00 al kg',
+    intro: "Qui trovi solo alcune delle nostre creazioni: ogni giorno in vetrina ce ne sono molte altre, preparate fresche nel nostro laboratorio. Vieni a scoprirle!",
     items: [
       { name: "Cubo Tre Cioccolati", image: "/assets/img/products/menu/paste-01-cubo-tre-cioccolati-600.jpg", description: "Bavarese fondente, latte, bianco, pan di spagna al cacao", price: 1.30, unit: 'al pezzo' },
       { name: "Tarte Tatin", image: "/assets/img/products/menu/paste-02-tarte-tatin-600.jpg", price: 1.30, unit: 'al pezzo' },
@@ -206,8 +209,8 @@ export const MENU: MenuSection[] = [
     id: 'gelateria',
     title: 'Gelateria',
     layout: 'gelato',
-    note: 'La carta si rinnova con le stagioni. Chiedete al banco i gusti del giorno.',
-    // Con image vuota la card mostra "Foto in arrivo".
+    subtitle: 'La nostra selezione cambia ogni giorno: vieni a trovarci e scopri i gusti di oggi. Presto anche le foto!',
+    // Nelle sezioni gelato un gusto compare solo quando ha una foto.
     items: [
       { name: "Pistacchio di Bronte DOP", image: "", description: "Pasta pura di pistacchio siciliano, tostato e macinato a pietra. Intensità verde, note terrose.", gelatoColor: '#BBC25C', gelatoKicker: 'Sicilia' },
       { name: "Amarena e Fior di Latte", image: "", description: "Crema al latte fresco con variegatura di amarene sciroppate. L'equilibrio dell'acidulo.", gelatoColor: '#C06080', gelatoKicker: 'Tradizione' },

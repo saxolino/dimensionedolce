@@ -25,6 +25,7 @@ export default defineType({
           fields: [
             { name: 'title', title: 'Titolo sezione', type: 'string', validation: (r: any) => r.required() },
             { name: 'subtitle', title: 'Sottotitolo', type: 'text', rows: 2 },
+            { name: 'intro', title: 'Frase introduttiva', type: 'text', rows: 2 },
             {
               name: 'orderable',
               title: 'Ordinabile online',
