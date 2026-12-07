@@ -1,5 +1,5 @@
 /* ================================================
-   Home: due righe di prodotti che scorrono lentamente verso sinistra, la seconda un po' più piano.
+   Home: due righe di prodotti che scorrono in direzioni opposte (data-dir="right" sulla seconda), la seconda un po' più piano.
    Senza JS o con "riduci movimento" restano due righe da scorrere a mano.
    ================================================ */
 (() => {
@@ -11,6 +11,7 @@
     const originals = [...strip.children];
     if (originals.length < 4) return;
     const pace = Number(view.dataset.pace) || 1;
+    const dir = view.dataset.dir === 'right' ? -1 : 1;
 
     const addCopy = () => originals.forEach((el) => {
       const copy = el.cloneNode(true);
@@ -44,7 +45,7 @@
           velocity *= Math.exp(-3 * dt);
         } else {
           velocity = 0;
-          if (!hovering && !focused) x += pace * (view.clientWidth < 769 ? 36 : 50) * dt;
+          if (!hovering && !focused) x += dir * pace * (view.clientWidth < 769 ? 46 : 64) * dt;
         }
         draw();
       }
