@@ -76,8 +76,6 @@ export const MENU: MenuSection[] = [
       { name: "Bicchierino Rosé", image: "/assets/img/products/menu/paste-29-bicchierino-rose-600.jpg", description: "Bavarese champagne, gelée frutti rossi, biscuit champagne", price: 1.30, unit: 'al pezzo' },
       { name: "Bicchierino Mirtillo", image: "/assets/img/products/menu/paste-30-bicchierino-mirtillo-600.jpg", description: "Mousse yogurt e mirtillo, pan di spagna al mirtillo", price: 1.30, unit: 'al pezzo' },
       { name: "Tartelletta Amalfi", image: "/assets/img/products/menu/paste-31-tartelletta-amalfi-600.jpg", description: "Curd limone, meringa svizzera", price: 1.30, unit: 'al pezzo' },
-      { name: "Eclair Fondente", image: "", description: "Crema al cioccolato fondente 70%, glassa cacao", price: 1.30, unit: 'al pezzo' },
-      { name: "Soufflé", image: "", description: "Crema al mascarpone, gianduia, cacao", price: 1.30, unit: 'al pezzo' },
     ],
   },
   {
