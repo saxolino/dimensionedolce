@@ -9,7 +9,7 @@ export type Contact = {
 };
 
 export const CONTACT: Contact = {
-  street: 'Via San Giacomo, 3',
+  street: 'Via San Giacomo, 4',
   zip: '63076',
   locality: 'Centobuchi',
   province: 'AP',

@@ -36,7 +36,7 @@ const it = {
 
   home: {
     title: 'Dimensione Dolce | Pasticceria, gelateria e bar a Centobuchi',
-    description: 'Pasticceria, gelateria, caffetteria e aperitivi a Centobuchi (AP), in Via San Giacomo 3. Scopri il menu con i prezzi e vieni a trovarci.',
+    description: 'Pasticceria, gelateria, caffetteria e aperitivi a Centobuchi (AP), in Via San Giacomo 4. Scopri il menu con i prezzi e vieni a trovarci.',
     logoAlt: 'Dimensione Dolce, pasticceria, gelateria e bar a Centobuchi',
     galleryLabel: 'Prodotti dal menu',
     seeMenu: 'Guarda il menu',
@@ -125,7 +125,7 @@ const en: Dict = {
 
   home: {
     title: 'Dimensione Dolce | Pastry shop, gelato and café in Centobuchi',
-    description: 'Pastries, artisan gelato, coffee and aperitivo in Centobuchi (AP), Via San Giacomo 3. See our menu and prices, and come and visit us.',
+    description: 'Pastries, artisan gelato, coffee and aperitivo in Centobuchi (AP), Via San Giacomo 4. See our menu and prices, and come and visit us.',
     logoAlt: 'Dimensione Dolce, pastry shop, gelato and café in Centobuchi',
     galleryLabel: 'From our menu',
     seeMenu: 'See the menu',
