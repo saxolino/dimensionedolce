@@ -1,7 +1,7 @@
 ---
 import { CONTACT } from '../data/contact';
 import { SITE_URL, ldJson } from '../lib/seo';
-import { VisualEditing } from '@sanity/astro/visual-editing';
+import { t, localePath, basePath, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -11,25 +11,34 @@ interface Props {
   heroLogo?: boolean;
   /** Dati strutturati (schema.org) della pagina. */
   jsonLd?: object[];
+  /** Lingua della pagina: italiano (predefinito) o inglese, sotto /en/. */
+  lang?: Lang;
 }
 
-const { title, description, preview = false, heroLogo = false, jsonLd = [] } = Astro.props;
-const canonical = `${SITE_URL}${Astro.url.pathname.replace(/\.html$/, '').replace(/(.)\/$/, '$1')}`;
+const { title, description, preview = false, heroLogo = false, jsonLd = [], lang = 'it' } = Astro.props;
+const L = t(lang);
+const to = (path: string) => localePath(lang, path);
+const page = basePath(Astro.url.pathname);
+const canonical = `${SITE_URL}${localePath(lang, page)}`;
+const alternates = { it: `${SITE_URL}${localePath('it', page)}`, en: `${SITE_URL}${localePath('en', page)}` };
 const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
 ---
 <!DOCTYPE html>
-<html lang="it">
+<html lang={L.htmlLang}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="it" href={alternates.it}>
+  <link rel="alternate" hreflang="en" href={alternates.en}>
+  <link rel="alternate" hreflang="x-default" href={alternates.it}>
   {preview && <meta name="robots" content="noindex">}
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dimensione Dolce">
-  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale" content={L.ogLocale}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
@@ -58,17 +67,22 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
   <header class:list={['hdr', heroLogo && 'is-hero-logo']} id="hdr">
     <div class="hdr__inner">
       <nav class="hdr__nav hdr__nav--left">
-        <a href="/menu" class="hdr__link">Menu</a>
-        <a href="/chi-siamo#maestri" class="hdr__link">I maestri</a>
+        <a href={to('/menu')} class="hdr__link">{L.nav.menu}</a>
+        <a href={to('/chi-siamo#maestri')} class="hdr__link">{L.nav.team}</a>
       </nav>
-      <a href="/" class="hdr__logo" aria-label="Dimensione Dolce, home">
+      <a href={to('/')} class="hdr__logo" aria-label={L.nav.home}>
         <img src="/assets/img/logo-dimensione-dolce-light.png" alt="Dimensione Dolce" class="hdr__logo-img" width="176" height="119">
       </a>
       <nav class="hdr__nav hdr__nav--right">
-        <a href="/chi-siamo#contattaci" class="hdr__link">Contattaci</a>
-        <a href="/chi-siamo#dove-siamo" class="hdr__link">Dove siamo</a>
+        <a href={to('/chi-siamo#contattaci')} class="hdr__link">{L.nav.contact}</a>
+        <a href={to('/chi-siamo#dove-siamo')} class="hdr__link">{L.nav.where}</a>
       </nav>
-      <button class="hdr__burger" id="hdrBurger" aria-label="Menu">
+      <div class="lang-switch" aria-label={L.switchLabel}>
+        <a href={localePath('it', page)} hreflang="it" lang="it" class:list={['lang-switch__link', lang === 'it' && 'is-active']} aria-current={lang === 'it' ? 'page' : undefined}>IT</a>
+        <span class="lang-switch__sep" aria-hidden="true">|</span>
+        <a href={localePath('en', page)} hreflang="en" lang="en" class:list={['lang-switch__link', lang === 'en' && 'is-active']} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </div>
+      <button class="hdr__burger" id="hdrBurger" aria-label={L.nav.open}>
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -79,18 +93,23 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
   <div class="mob-overlay" id="mobOverlay"></div>
   <nav class="mob-sidebar" id="mobSidebar">
     <div class="mob-sidebar__header">
-      <a href="/" aria-label="Dimensione Dolce, home"><img src="/assets/img/logo-dimensione-dolce-light.png" alt="" class="mob-sidebar__brand-img"></a>
-      <button class="mob-sidebar__close" id="mobClose" aria-label="Chiudi menu">
+      <a href={to('/')} aria-label={L.nav.home}><img src="/assets/img/logo-dimensione-dolce-light.png" alt="" class="mob-sidebar__brand-img"></a>
+      <button class="mob-sidebar__close" id="mobClose" aria-label={L.nav.close}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="mob-sidebar__nav">
-      <a href="/menu" class="mob-sidebar__link">Menu</a>
-      <a href="/chi-siamo#maestri" class="mob-sidebar__link">I maestri</a>
-      <a href="/chi-siamo#contattaci" class="mob-sidebar__link">Contattaci</a>
-      <a href="/chi-siamo#dove-siamo" class="mob-sidebar__link">Dove siamo</a>
+      <a href={to('/menu')} class="mob-sidebar__link">{L.nav.menu}</a>
+      <a href={to('/chi-siamo#maestri')} class="mob-sidebar__link">{L.nav.team}</a>
+      <a href={to('/chi-siamo#contattaci')} class="mob-sidebar__link">{L.nav.contact}</a>
+      <a href={to('/chi-siamo#dove-siamo')} class="mob-sidebar__link">{L.nav.where}</a>
     </div>
     <div class="mob-sidebar__footer">
+      <div class="lang-switch lang-switch--sidebar" aria-label={L.switchLabel}>
+        <a href={localePath('it', page)} hreflang="it" lang="it" class:list={['lang-switch__link', lang === 'it' && 'is-active']} aria-current={lang === 'it' ? 'page' : undefined}>IT</a>
+        <span class="lang-switch__sep" aria-hidden="true">|</span>
+        <a href={localePath('en', page)} hreflang="en" lang="en" class:list={['lang-switch__link', lang === 'en' && 'is-active']} aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+      </div>
       <a href={CONTACT.phoneHref} class="mob-sidebar__contact">{CONTACT.phone}</a>
       <a href="https://instagram.com/dimensionedolce" class="mob-sidebar__social" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -106,29 +125,29 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
     <!-- FOOTER -->
     <footer class="ftr">
       <div class="ftr__moon rv">
-        <a href="/" aria-label="Dimensione Dolce, home"><img src="/assets/img/logo-sbaffo-green.png" alt="" width="331" height="293" loading="lazy"></a>
+        <a href={to('/')} aria-label={L.nav.home}><img src="/assets/img/logo-sbaffo-green.png" alt="" width="331" height="293" loading="lazy"></a>
       </div>
       <nav class="ftr__nav rv rv-d1">
-        <a href="/menu">Menu</a>
+        <a href={to('/menu')}>{L.nav.menu}</a>
         <span class="ftr__nav-sep">|</span>
-        <a href="/chi-siamo#maestri">I maestri</a>
+        <a href={to('/chi-siamo#maestri')}>{L.nav.team}</a>
         <span class="ftr__nav-sep">|</span>
-        <a href="/chi-siamo#contattaci">Contattaci</a>
+        <a href={to('/chi-siamo#contattaci')}>{L.nav.contact}</a>
         <span class="ftr__nav-sep">|</span>
-        <a href="/chi-siamo#dove-siamo">Dove siamo</a>
+        <a href={to('/chi-siamo#dove-siamo')}>{L.nav.where}</a>
       </nav>
       <a href="https://instagram.com/dimensionedolce" class="ftr__ig" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
       </a>
-      <p class="ftr__copy rv rv-d2">&copy; 2026 Dimensione Dolce &mdash; Tutti i diritti riservati</p>
+      <p class="ftr__copy rv rv-d2">&copy; 2026 Dimensione Dolce &mdash; {L.footer.copy}</p>
       <div class="ftr__notes">
-        <p>Le immagini dei prodotti hanno scopo illustrativo e alcune sono state realizzate con l'intelligenza artificiale: il prodotto servito può differire nell'aspetto.</p>
-        <p>Allergie o intolleranze? Chiedi al nostro personale: le informazioni sugli allergeni presenti in ogni prodotto sono disponibili su richiesta (Reg. UE 1169/2011).</p>
+        <p>{L.footer.ai}</p>
+        <p>{L.footer.allergens}</p>
       </div>
       <div class="ftr__legal">
-        <a href="/privacy">Privacy Policy</a>
+        <a href={to('/privacy')}>Privacy Policy</a>
         <span class="ftr__nav-sep">|</span>
-        <a href="/cookie-policy">Cookie Policy</a>
+        <a href={to('/cookie-policy')}>Cookie Policy</a>
       </div>
     </footer>
   </div>
@@ -138,10 +157,8 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
 
   <!-- Cookie Banner -->
   <div class="cookie-banner">
-    <p class="cookie-banner__text">Questo sito utilizza solo cookie tecnici necessari al funzionamento. <a href="/cookie-policy">Maggiori informazioni</a></p>
+    <p class="cookie-banner__text">{L.cookie.text} <a href={to('/cookie-policy')}>{L.cookie.more}</a></p>
     <button class="cookie-banner__btn">OK</button>
   </div>
-    {/* Solo in anteprima dal CMS: i visitatori non scaricano l'editor. */}
-    <VisualEditing enabled={preview} />
 </body>
 </html>

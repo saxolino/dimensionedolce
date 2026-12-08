@@ -599,3 +599,24 @@ body.is-leaving {
   opacity: 0.55;
 }
 .ftr__notes p + p { margin-top: 6px; }
+
+/* ============================================================
+   Lingua — IT | EN (in alto a destra; nel menu del telefono in fondo)
+   ============================================================ */
+.lang-switch {
+  position: absolute; right: 48px; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+}
+.lang-switch__link { color: rgba(255,255,255,0.45); padding: 8px 2px; transition: color 0.3s; }
+.lang-switch__link:hover, .lang-switch__link.is-active { color: var(--bianco); }
+.lang-switch__link.is-active { border-bottom: 1px solid var(--pistacchio); padding-bottom: 3px; }
+.lang-switch__sep { color: rgba(255,255,255,0.25); }
+.lang-switch--sidebar { position: static; transform: none; margin-bottom: 20px; font-size: 13px; }
+.hdr.is-home-hidden .lang-switch__link { color: var(--cioccolato-deep); }
+.hdr.is-home-hidden .lang-switch__sep { color: rgba(44,35,34,0.3); }
+
+@media (max-width: 1024px) { .hdr__inner > .lang-switch { right: 24px; } }
+@media (max-width: 768px) { .hdr__inner > .lang-switch { right: 16px; } }
+/* Home sul telefono: l'header è nascosto, la lingua resta visibile accanto al menu */
+.hdr.is-home-hidden .hdr__inner > .lang-switch { opacity: 1; visibility: visible; pointer-events: auto; }

@@ -1,0 +1,602 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchSanity } from '../lib/sanity';
+import { homePageQuery, menuPageQuery, siteSettingsQuery } from '../lib/queries';
+import { galleryRows, imageSet, menuSections } from '../lib/menu';
+import { contactFrom } from '../data/contact';
+import { businessLd, seoText } from '../lib/seo';
+import { stegaClean } from '@sanity/client/stega';
+import { t, localePath, type Lang } from '../i18n/ui';
+
+interface Props { lang?: Lang }
+const { lang = 'it' } = Astro.props;
+const L = t(lang);
+const en = lang === 'en';
+const to = (path: string) => localePath(lang, path);
+const preview = false;
+const [page, settings, menuPage] = await Promise.all([
+  fetchSanity<any>(homePageQuery, preview),
+  fetchSanity<any>(siteSettingsQuery, preview),
+  fetchSanity<any>(menuPageQuery, preview),
+]);
+// "La nostra Pasticceria" è il vecchio titolo ancora salvato nel CMS.
+const cmsPastryTitle = page?.serviceBlocks?.[1]?.title;
+const pastryTitle = !en && cmsPastryTitle && stegaClean(cmsPastryTitle) !== 'La nostra Pasticceria' ? cmsPastryTitle : L.home.pastry.title;
+// I testi del CMS che parlano ancora di torrefazione vengono ignorati.
+const coffee = page?.serviceBlocks?.[2];
+const current = (t?: string) => (t && !/torrefa/i.test(stegaClean(t)) ? t : undefined);
+const coffeeTitle = en ? L.home.coffee.title : current(coffee?.title) || L.home.coffee.title;
+const coffeeText = en ? L.home.coffee.text : current(coffee?.text) || L.home.coffee.text;
+// I testi della Home nel CMS sono solo in italiano: in inglese si usano quelli del dizionario.
+const block = (n: number, key: 'gelato' | 'pastry' | 'aperitivo' | 'events') => ({
+  title: (!en && page?.serviceBlocks?.[n]?.title) || L.home[key].title,
+  text: (!en && page?.serviceBlocks?.[n]?.text) || L.home[key].text,
+});
+const gelatoBlock = block(0, 'gelato');
+const pastryText = block(1, 'pastry').text;
+const aperitivoBlock = block(3, 'aperitivo');
+const eventsBlock = block(4, 'events');
+const sections = menuSections(menuPage, lang);
+const rows = galleryRows(sections);
+// Finché i gusti non hanno foto, la Home mostra lo stesso messaggio della Gelateria nel menu.
+const gelato = sections.find((section) => section.layout === 'gelato');
+const gelatoMessage = gelato && gelato.items.length === 0 ? gelato.subtitle : undefined;
+const contact = contactFrom(stegaClean(settings));
+const title = en ? L.home.title : seoText(page?.seoTitle, L.home.title);
+const description = en ? L.home.description : seoText(page?.seoDescription, L.home.description);
+---
+
+<BaseLayout lang={lang} title={title} description={description} preview={preview} heroLogo jsonLd={[businessLd(contact)]}>
+
+  <style is:global>
+    /* ============================================================
+       DIMENSIONE DOLCE — Homepage-specific styles
+       ============================================================ */
+
+    /* ============================================================
+       HERO — Minimal white with logo
+       ============================================================ */
+    .hero {
+      background: var(--bianco);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 200px 40px 100px;
+      text-align: center;
+    }
+
+    .hero__logo-full {
+      max-width: 200px;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: logoIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+
+    .hero__logo-full img {
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes logoIn {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       GALLERY — Horizontal drag-scroll on white
+       ============================================================ */
+    .gal {
+      background: var(--bianco);
+      padding: 0 0 40px;
+      overflow: hidden;
+    }
+
+    .gal__view {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gal__view::-webkit-scrollbar { display: none; }
+    .gal.is-live .gal__view {
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    }
+    .gal .gal__view.is-dragging { cursor: grabbing; }
+    .gal__view + .gal__view { margin-top: 24px; }
+
+    .gal__track {
+      position: relative;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(200px, 21vw, 320px);
+      gap: 20px;
+      width: max-content;
+      padding: 8px 0;
+    }
+    .gal.is-live .gal__track { will-change: transform; }
+
+    .gal__item {
+      min-width: 0;
+      -webkit-user-drag: none;
+    }
+
+    .gal__pic {
+      display: block;
+      aspect-ratio: 1;
+      overflow: hidden;
+    }
+
+    .gal__pic img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gal__item:hover .gal__pic img { transform: scale(1.05); }
+
+    .gal__name {
+      display: block;
+      padding-top: 8px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(19px, 1.5vw, 23px);
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--testo);
+    }
+
+    /* ============================================================
+       SERVICE BLOCKS — Square alternating halves
+       ============================================================ */
+    .svc-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .svc-half {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 56px 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Text on dark bg */
+    .svc-half--dark {
+      background: var(--cioccolato-deep);
+    }
+
+    .svc-half--dark .svc-half__title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--bianco);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .svc-half--dark .svc-half__text {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      max-width: 380px;
+    }
+
+    .svc-half--dark .svc-half__cta {
+      color: var(--pistacchio);
+      border-bottom: 1px solid var(--pistacchio);
+      margin-top: 28px;
+    }
+
+    /* Text on white bg */
+    .svc-half--bianco {
+      background: var(--bianco);
+    }
+
+    .svc-half--bianco .svc-half__title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .svc-half--bianco .svc-half__text {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--testo-light);
+      max-width: 380px;
+    }
+
+    .svc-half--bianco .svc-half__cta {
+      color: var(--testo);
+      border-bottom: 1px solid rgba(56,46,44,0.25);
+      margin-top: 28px;
+    }
+
+    /* Text on pistachio bg */
+    .svc-half--pistacchio {
+      background: var(--pistacchio);
+    }
+
+    .svc-half--pistacchio .svc-half__title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--cioccolato);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .svc-half--pistacchio .svc-half__text {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--cioccolato-deep);
+      max-width: 380px;
+      opacity: 0.75;
+    }
+
+    .svc-half--pistacchio .svc-half__cta {
+      color: var(--cioccolato);
+      border-bottom: 1px solid rgba(44,35,34,0.3);
+      margin-top: 28px;
+    }
+
+    /* Photo half */
+    .svc-half--photo {
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* Il blocco di testo cresce se serve: niente righe tagliate */
+    .svc-half:not(.svc-half--photo) { aspect-ratio: auto; }
+    .svc-half--photo { align-self: stretch; width: 100%; }
+
+    .svc-half--photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .svc-half--photo:hover img { transform: scale(1.06); }
+
+    .svc-half--photo::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(30,25,24,0.6), transparent);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .svc-half--photo:hover::after { opacity: 1; }
+
+    .svc-half--photo .svc-half__overlay {
+      position: absolute;
+      bottom: 28px; left: 0; right: 0;
+      z-index: 2;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bianco);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .svc-half--photo:hover .svc-half__overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CTA shared */
+    .svc-half__cta {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      transition: opacity 0.3s;
+    }
+
+    .svc-half__cta:hover { opacity: 0.7; }
+
+    /* ============================================================
+       LA NOSTRA STORIA — Team intro
+       ============================================================ */
+    .storia {
+      background: var(--bianco);
+      padding: 150px 60px;
+      text-align: center;
+    }
+
+    .storia__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    .storia__text {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--testo-light);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .storia__divider {
+      width: 60px;
+      height: 1px;
+      background: var(--pistacchio);
+      margin: 48px auto 0;
+    }
+
+    /* ============================================================
+       TEAM BLOCKS — Alternating photo/text halves
+       ============================================================ */
+    .team-block {
+      display: flex;
+      min-height: 460px;
+    }
+
+    .team-half--info {
+      width: 50%;
+      flex-shrink: 0;
+      background: var(--cioccolato-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 52px;
+    }
+
+    .team-half--photo {
+      flex: 1;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .team-half__role {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pistacchio);
+      margin-bottom: 16px;
+    }
+
+    .team-half__name {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 400;
+      color: var(--bianco);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .team-half__bio {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      max-width: 400px;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .hero { padding: 128px 40px 40px; }
+      .hero__logo-full { max-width: 180px; }
+
+      .svc-half, .team-half--info { padding: 48px 36px; }
+      .svc-half--text { padding: 48px 36px; }
+      .storia { padding: 80px 36px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero { padding: 113px 24px 24px; } /* header 65px: stesso spazio sopra e sotto il logo */
+      .hero__logo-full { max-width: 180px; }
+
+      /* Gallery mobile */
+      .gal__track {
+        grid-auto-columns: clamp(140px, 42vw, 240px);
+        gap: 12px;
+      }
+
+      /* Service blocks stack */
+      .svc-block,
+      .team-block {
+        grid-template-columns: 1fr;
+      }
+
+      /* On mobile: photo first, text second */
+      .svc-half--photo,
+      .team-half--photo,
+      .team-half--placeholder { order: 1; }
+      .svc-half:not(.svc-half--photo),
+      .team-half--info { order: 2; }
+
+      .svc-block--reverse,
+      .team-block--reverse {
+        direction: ltr;
+      }
+
+      .team-half--info {
+        padding: 56px 24px;
+      }
+
+      .svc-half {
+        aspect-ratio: auto;
+        padding: 64px 32px;
+      }
+
+      .svc-half--photo {
+        padding: 0;
+        min-height: 280px;
+        aspect-ratio: 4 / 3;
+      }
+
+      .team-half--photo,
+      .team-half--placeholder {
+        min-height: 300px;
+      }
+
+      .storia { padding: 72px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__logo-full { max-width: 150px; }
+
+      .svc-half--photo { min-height: 240px; }
+      /* La torta a cuore resta intera anche sul telefono */
+      .svc-half.svc-half--eventi { aspect-ratio: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__logo-full {
+        opacity: 1; transform: none; animation: none;
+      }
+    }
+  </style>
+
+  <!-- ========== HERO — Logo only ========== -->
+  <section class="hero" id="hero">
+    <h1 class="hero__logo-full">
+      <img src="/assets/img/logo-completo.png" alt={L.home.logoAlt} width="332" height="532" fetchpriority="high">
+    </h1>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section class="gal" id="gal" aria-label={L.home.galleryLabel}>
+    {rows.map((row, r) => (
+      <div class="gal__view" data-pace={r === 0 ? '1' : '0.75'} data-dir={r === 0 ? 'left' : 'right'}>
+        <div class="gal__track">
+          {row.map((item, i) => (
+            <a class="gal__item" href={to(`/menu#${item.id}`)} draggable="false">
+              <span class="gal__pic">
+                <img {...imageSet(item.image)} sizes="(max-width: 768px) 46vw, 340px" width="600" height="600" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false">
+              </span>
+              <span class="gal__name">{item.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- ========== SERVIZI ========== -->
+  <div id="servizi">
+
+    <!-- GELATERIA: dark text + photo -->
+    <div class="svc-block">
+      <div class="svc-half svc-half--dark">
+        <h3 class="svc-half__title rv">{gelatoBlock.title}</h3>
+        <p class="svc-half__text rv rv-d1">{gelatoMessage || gelatoBlock.text}</p>
+        {gelatoMessage
+          ? <a href={to('/chi-siamo#dove-siamo')} class="svc-half__cta rv rv-d2">{L.home.visitUs}</a>
+          : <a href={to('/menu#gelateria')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>}
+      </div>
+      <div class="svc-half svc-half--photo">
+        <img src="/assets/img/products/gelato-pistacchio.jpg" alt={L.home.gelato.alt} width="1500" height="841" style="object-position: 55% 50%" loading="lazy">
+      </div>
+    </div>
+
+    <!-- PASTICCERIA: photo + white text -->
+    <div class="svc-block">
+      <div class="svc-half svc-half--photo">
+        <img src="/assets/img/home-pasticceria.webp" alt={L.home.pastry.alt} width="1254" height="1254" loading="lazy" style="object-position: 50% 37%">
+      </div>
+      <div class="svc-half svc-half--bianco">
+        <h3 class="svc-half__title rv">{pastryTitle}</h3>
+        <p class="svc-half__text rv rv-d1">
+          {pastryText}
+        </p>
+        <a href={to('/menu#pasticceria')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>
+      </div>
+    </div>
+
+    <!-- CAFFE: pistachio text + photo -->
+    <div class="svc-block">
+      <div class="svc-half svc-half--pistacchio">
+        <h3 class="svc-half__title rv">{coffeeTitle}</h3>
+        <p class="svc-half__text rv rv-d1">
+          {coffeeText}
+        </p>
+        <a href={to('/menu#caffetteria')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>
+      </div>
+      <div class="svc-half svc-half--photo">
+        <img src="/assets/img/products/caffetteria.webp" alt={L.home.coffee.alt} loading="lazy">
+      </div>
+    </div>
+
+    <!-- APERITIVO: photo + white text -->
+    <div class="svc-block">
+      <div class="svc-half svc-half--photo">
+        <img src="/assets/img/products/aperitivo.webp" alt={L.home.aperitivo.alt} loading="lazy">
+      </div>
+      <div class="svc-half svc-half--bianco">
+        <h3 class="svc-half__title rv">{aperitivoBlock.title}</h3>
+        <p class="svc-half__text rv rv-d1">
+          {aperitivoBlock.text}
+        </p>
+        <a href={to('/menu#bevande-e-cocktail')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>
+      </div>
+    </div>
+
+    <!-- EVENTI: dark text + photo -->
+    <div class="svc-block">
+      <div class="svc-half svc-half--dark">
+        <h3 class="svc-half__title rv">{eventsBlock.title}</h3>
+        <p class="svc-half__text rv rv-d1">
+          {eventsBlock.text}
+        </p>
+        <a href={to('/chi-siamo#contattaci')} class="svc-half__cta rv rv-d2">{L.home.book}</a>
+      </div>
+      <a href={to('/chi-siamo#contattaci')} class="svc-half svc-half--photo svc-half--eventi">
+        <img src="/assets/img/products/06_Torta_cuore_rossa_glossy.webp" alt={L.home.events.alt} width="900" height="1600" loading="lazy">
+        <span class="svc-half__overlay">{L.home.book}</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script is:inline src="/js/home-strip.js" defer></script>
+
+</BaseLayout>

@@ -1,6 +1,7 @@
 import { stegaClean } from '@sanity/client/stega';
 import { CONTACT, type Contact } from '../data/contact';
 import type { MenuItem, MenuSection } from '../data/menu';
+import type { Lang } from '../i18n/ui';
 
 /** Dominio del sito, usato per Google, sitemap e condivisioni. PUBLIC_SITE_URL può sostituirlo. */
 export const SITE_URL: string = (import.meta.env.PUBLIC_SITE_URL || 'https://dimensionedolce.com').trim().replace(/\/+$/, '');
@@ -21,16 +22,17 @@ export function seoText(cms: string | undefined, generated: string): string {
   return value && !OLD_SEO.has(value) ? value : generated;
 }
 
-const listNames = (names: string[]) =>
-  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`;
+const listNames = (names: string[], and = 'e') =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} ${and} ${names[names.length - 1]}`;
 
 /** Descrizione del menu, sempre allineata alle sezioni e ai primi prodotti pubblicati. */
-export function menuDescription(sections: MenuSection[]): string {
+export function menuDescription(sections: MenuSection[], lang: Lang = 'it'): string {
   const clean = stegaClean(sections);
   const titles = clean.map((s) => s.title).filter(Boolean);
   const examples = (clean[0]?.items || []).slice(0, 3).map((i) => i.name);
-  const base = `Menu e prezzi di Dimensione Dolce a Centobuchi: ${titles.map((t) => t.toLowerCase()).join(', ')}.`;
-  const full = examples.length ? `${base} Tra le specialità: ${listNames(examples)}.` : base;
+  const en = lang === 'en';
+  const base = `${en ? 'Dimensione Dolce menu and prices, Centobuchi' : 'Menu e prezzi di Dimensione Dolce a Centobuchi'}: ${titles.map((t) => t.toLowerCase()).join(', ')}.`;
+  const full = examples.length ? `${base} ${en ? 'Specialities include' : 'Tra le specialità'}: ${listNames(examples, en ? 'and' : 'e')}.` : base;
   return full.length <= 200 ? full : base;
 }
 
@@ -77,12 +79,13 @@ const itemPrices = (i: MenuItem) =>
 const absolute = (url: string) => (url.startsWith('/') ? `${SITE_URL}${url}` : url);
 
 /** Il menu per i motori di ricerca, generato da ciò che è pubblicato in questo momento. */
-export function menuLd(sections: MenuSection[]) {
+export function menuLd(sections: MenuSection[], lang: Lang = 'it') {
+  const path = lang === 'en' ? '/en/menu' : '/menu';
   return {
     '@type': 'Menu',
-    '@id': `${SITE_URL}/menu#menu`,
-    name: 'Menu di Dimensione Dolce',
-    inLanguage: 'it',
+    '@id': `${SITE_URL}${path}#menu`,
+    name: lang === 'en' ? 'Dimensione Dolce menu' : 'Menu di Dimensione Dolce',
+    inLanguage: lang,
     hasMenuSection: stegaClean(sections).map((s) => ({
       '@type': 'MenuSection',
       name: s.title,

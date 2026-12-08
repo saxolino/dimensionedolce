@@ -1,0 +1,686 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchSanity } from '../lib/sanity';
+import { menuPageQuery, siteSettingsQuery } from '../lib/queries';
+import { contactFrom } from '../data/contact';
+import { businessLd, menuDescription, menuLd, seoText } from '../lib/seo';
+import { stegaClean } from '@sanity/client/stega';
+import { imageSet, menuSections, priceLabel } from '../lib/menu';
+import { t, localePath, type Lang } from '../i18n/ui';
+
+interface Props { lang?: Lang }
+const { lang = 'it' } = Astro.props;
+const L = t(lang);
+const en = lang === 'en';
+const preview = false;
+const [page, settings] = await Promise.all([
+  fetchSanity<any>(menuPageQuery, preview),
+  fetchSanity<any>(siteSettingsQuery, preview),
+]);
+
+const sections = menuSections(page, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={en ? L.menu.title : seoText(page?.seoTitle, L.menu.title)}
+  description={en ? menuDescription(sections, lang) : seoText(page?.seoDescription, menuDescription(sections))}
+  jsonLd={[businessLd(contactFrom(stegaClean(settings))), menuLd(sections, lang)]}
+  preview={preview}
+>
+
+<style is:global>
+    /* ============================================================
+       DIMENSIONE DOLCE — Menu Page (page-specific styles only)
+       Shared styles loaded from css/shared.css
+       ============================================================ */
+
+    /* Main content offset */
+    .main {
+      margin-left: 0;
+    }
+
+    /* ============================================================
+       HERO — Cinematic carousel (no moon)
+       ============================================================ */
+    .hero {
+      background: var(--nero);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 60px;
+    }
+
+    /* Carousel slides */
+    .hero__carousel {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hero__slide--active {
+      opacity: 1;
+    }
+
+    .hero__slide img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.32) saturate(0.7);
+      transform: scale(1.08);
+      animation: heroKenBurns 8s ease-out forwards;
+    }
+
+    .hero__slide--active img {
+      animation: heroKenBurns 8s ease-out forwards;
+    }
+
+    @keyframes heroKenBurns {
+      from { transform: scale(1.08); }
+      to { transform: scale(1); }
+    }
+
+    /* Dark overlay gradient */
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 25, 24, 0.85) 0%,
+        rgba(30, 25, 24, 0.15) 50%,
+        rgba(30, 25, 24, 0.35) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      max-width: 1100px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero__brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      will-change: transform;
+    }
+
+    /* Wordmark — clip-path reveal */
+    .hero__wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Lines draw from center outward */
+    .hero__line-top,
+    .hero__line-bottom {
+      height: 1.5px;
+      background: rgba(255,255,255,0.6);
+      width: 0;
+      animation: lineDrawSlow 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    @keyframes lineDrawSlow {
+      to { width: 280px; }
+    }
+
+    /* IL — letter-spacing reveal */
+    .hero__il {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1em;
+      text-transform: uppercase;
+      color: var(--bianco);
+      padding: 14px 0;
+      opacity: 0;
+      animation: ilReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    }
+
+    @keyframes ilReveal {
+      to { opacity: 1; letter-spacing: 0.45em; }
+    }
+
+    /* Menu — slide up from clip */
+    .hero__menu-title {
+      font-family: var(--font-display);
+      font-size: 72px;
+      font-weight: 400;
+      color: var(--bianco);
+      line-height: 1;
+      margin-top: 8px;
+      clip-path: inset(100% 0 0 0);
+      animation: menuClipReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+    }
+
+    @keyframes menuClipReveal {
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    /* Tagline — fade + subtle slide */
+    .hero__tagline {
+      max-width: 480px;
+      margin-top: 40px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: taglineIn 1s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+      text-align: center;
+    }
+
+    @keyframes taglineIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__tagline-text {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: scrollIndicatorIn 0.8s ease 2s forwards;
+    }
+
+    .hero__scroll-label {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--pistacchio), transparent);
+      animation: scrollPulse 2s ease-in-out 3s infinite;
+    }
+
+    @keyframes scrollIndicatorIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.3); transform-origin: top; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       MENU SECTIONS — Category blocks
+       ============================================================ */
+    .menu-section {
+      padding: 120px 60px;
+      text-align: center;
+    }
+
+    .menu-section--white {
+      background: var(--bianco);
+    }
+
+    .menu-section--crema {
+      background: var(--crema-warm);
+    }
+
+    .menu-section__accent {
+      width: 40px;
+      height: 2px;
+      margin: 0 auto 28px;
+    }
+
+    .menu-section__accent--pistacchio {
+      background: var(--pistacchio);
+    }
+
+
+    .menu-section__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .menu-section__subtitle {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--testo-light);
+      max-width: 560px;
+      margin: 0 auto 64px;
+    }
+
+    /* Frase sotto il prezzo (es. Pasticceria) */
+    .menu-section__subtitle:has(+ .menu-section__intro) { margin-bottom: 14px; }
+    .menu-section__intro {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(19px, 1.6vw, 22px);
+      line-height: 1.5;
+      color: var(--testo);
+      max-width: 560px;
+      margin: 0 auto 64px;
+      padding: 0 12px;
+    }
+
+
+    /* ============================================================
+       PRODUCT GRID
+       ============================================================ */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px 28px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .menu-grid--gelato {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 1000px;
+    }
+
+    .menu-card__image--empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-card__placeholder {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--testo-light);
+    }
+
+    .menu-section__title + .menu-grid,
+    .menu-section__title + .menu-lists {
+      margin-top: 56px;
+    }
+
+    /* Sezione con solo un messaggio (es. gelateria senza foto) */
+    .menu-section--message .menu-section__subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--testo);
+      margin-bottom: 36px;
+    }
+    .menu-visit {
+      display: inline-block;
+      padding: 16px 32px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 2px;
+      background: var(--cioccolato-deep);
+      color: var(--bianco);
+      transition: opacity 0.3s;
+    }
+    .menu-visit:hover { opacity: 0.8; }
+
+    .menu-section__group {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--testo-light);
+      margin: 36px 0 32px;
+    }
+
+    .menu-section { scroll-margin-top: 112px; }
+    .menu-nav + .menu-section { padding-top: 72px; }
+
+    /* Price lists — items without a photo */
+    .menu-lists {
+      columns: 2;
+      column-gap: 72px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .menu-grid + .menu-lists { margin-top: 80px; }
+    .menu-list {
+      break-inside: avoid;
+      padding-bottom: 48px;
+    }
+    .menu-list__title {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 500;
+      color: var(--testo);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--pistacchio);
+    }
+    .menu-list__items { list-style: none; }
+    .menu-list__item { padding: 8px 0; }
+    .menu-list__row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .menu-list__name {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--testo);
+    }
+    .menu-list__dots {
+      flex: 1;
+      min-width: 16px;
+      border-bottom: 1px dotted var(--testo-muted);
+    }
+    .menu-list__price {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--testo);
+    }
+    .menu-list__desc {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--testo-light);
+      padding-right: 64px;
+    }
+
+    .menu-grid + .menu-grid {
+      margin-top: 40px;
+    }
+
+    /* ============================================================
+       PRODUCT CARD — Luxury editorial style
+       ============================================================ */
+    .menu-card {
+      text-align: left;
+    }
+
+    .menu-card__image {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: var(--crema);
+      border-radius: 2px;
+    }
+
+    .menu-section--crema .menu-card__image {
+      background: var(--beige);
+    }
+
+    /* Prodotto aperto dalla Home: sotto le barre fisse e ben riconoscibile */
+    .menu-card { scroll-margin-top: 140px; }
+    .menu-card:target .menu-card__image {
+      outline: 2px solid var(--pistacchio);
+      outline-offset: 6px;
+    }
+    .menu-card:target .menu-card__name { text-decoration: underline; text-decoration-color: var(--pistacchio); text-underline-offset: 5px; }
+
+    .menu-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .menu-card:hover .menu-card__image img {
+      transform: scale(1.06);
+    }
+
+
+    .menu-card__body {
+      padding: 20px 4px 0;
+    }
+
+    .menu-card__name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--testo);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .menu-card__desc {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--testo-light);
+      margin-bottom: 12px;
+    }
+
+    .menu-card__price {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--pistacchio-scuro);
+    }
+
+    /* ============================================================
+       GELATO SECTION — Editorial feature
+       ============================================================ */
+    .gelato-footer {
+      max-width: 560px;
+      margin: 72px auto 0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--testo-muted);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .hero { padding: 60px 40px; }
+      .hero__menu-title { font-size: 56px; }
+      .hero__line-top, .hero__line-bottom { width: 220px; }
+
+      .menu-section { padding: 80px 36px; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      .menu-lists { column-gap: 40px; }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .main { padding-top: 0; }
+
+      /* Hero mobile — stacked, centered */
+      .hero {
+        min-height: auto;
+        padding: 60px 24px 48px;
+      }
+
+      .hero__menu-title { font-size: 52px; clip-path: none; opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards; }
+      .hero__line-top, .hero__line-bottom { width: 200px; }
+      .hero__il { font-size: 14px; letter-spacing: 0.35em; }
+      .hero__scroll { display: none; }
+
+      .hero__tagline {
+        max-width: 100%;
+        text-align: center;
+      }
+
+      /* Menu sections */
+      .menu-section { padding: 64px 24px; }
+      .menu-section__subtitle { margin-bottom: 40px; }
+
+      .menu-section { scroll-margin-top: 104px; }
+      .menu-nav + .menu-section { padding-top: 40px; }
+      .menu-lists { columns: 1; }
+      .menu-list__desc { padding-right: 0; }
+
+      /* Product grid — two columns */
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 14px;
+      }
+      /* Telefono: foto e testi più grandi */
+      .menu-section:has(.menu-grid) { padding-left: 16px; padding-right: 16px; }
+      .menu-card__body { padding-top: 14px; }
+      .menu-card__name { font-size: 21px; line-height: 1.25; }
+      .menu-card__desc { font-size: 15px; }
+      .menu-card__price { font-size: 16.5px; }
+      .menu-list__name, .menu-list__price { font-size: 17.5px; }
+      .menu-list__desc { font-size: 15px; }
+
+
+      .gelato-footer { margin-top: 48px; font-size: 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__menu-title { font-size: 44px; }
+      .hero__line-top, .hero__line-bottom { width: 160px; }
+      .hero__il { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__wordmark, .hero__tagline {
+        opacity: 1; transform: none; animation: none;
+      }
+      .hero__il { opacity: 1; letter-spacing: 0.45em; animation: none; }
+      .hero__menu-title { opacity: 1; clip-path: none; animation: none; }
+      .hero__line-top, .hero__line-bottom { width: 280px; animation: none; }
+    }
+</style>
+
+    <h1 class="visually-hidden">{L.menu.h1}</h1>
+
+    <!-- ========== CATEGORIE ========== -->
+    <nav class="menu-nav" aria-label={L.menu.categories}>
+      {sections.map((section) => <a class="menu-nav__link" href={`#${section.id}`}>{section.title}</a>)}
+    </nav>
+
+    <!-- ========== SEZIONI (src/data/menu.ts) ========== -->
+    {sections.map((section, si) => (
+      <section class:list={['menu-section', section.items.length === 0 && !section.lists?.length && 'menu-section--message', si % 2 === 0 ? 'menu-section--white' : 'menu-section--crema']} id={section.id}>
+        <div class:list={['menu-section__accent', 'menu-section__accent--pistacchio', 'rv']}></div>
+        <h2 class="menu-section__title rv rv-d1">{section.title}</h2>
+        {section.subtitle && <p class="menu-section__subtitle rv rv-d2">{section.subtitle}</p>}
+        {section.intro && <p class="menu-section__intro rv rv-d2">{section.intro}</p>}
+        {section.items.length > 0 && section.itemsTitle && <h3 class="menu-section__group rv">{section.itemsTitle}</h3>}
+        {section.items.length > 0 && <div class:list={['menu-grid', section.layout === 'gelato' && 'menu-grid--gelato']}>
+          {section.items.map((item, i) => (
+            <div class:list={['menu-card', 'rv', `rv-d${(i % 4) + 1}`]} id={item.id}>
+              <div class:list={['menu-card__image', !item.image && 'menu-card__image--empty']}>
+                {item.image
+                  ? <img {...imageSet(item.image)} sizes="(max-width: 768px) 45vw, (max-width: 1024px) 30vw, 274px" width="600" height="600" alt={item.alt || item.name} loading={si === 0 && i < 4 ? 'eager' : 'lazy'} decoding="async">
+                  : <span class="menu-card__placeholder">{L.menu.photoSoon}</span>}
+              </div>
+              <div class="menu-card__body">
+                <h4 class="menu-card__name">{item.name}</h4>
+                {item.description && <p class="menu-card__desc">{item.description}</p>}
+                {priceLabel(item, lang) && <span class="menu-card__price">{priceLabel(item, lang)}</span>}
+              </div>
+            </div>
+          ))}
+        </div>}
+        {section.lists && section.lists.length > 0 && (
+          <div class="menu-lists">
+            {section.lists.map((list) => (
+              <div class="menu-list">
+                <h3 class="menu-list__title">{list.title}</h3>
+                <ul class="menu-list__items">
+                  {list.items.map((item) => (
+                    <li class="menu-list__item">
+                      <div class="menu-list__row">
+                        <span class="menu-list__name">{item.name}</span>
+                        <span class="menu-list__dots" aria-hidden="true"></span>
+                        {item.price && <span class="menu-list__price">{item.price}</span>}
+                      </div>
+                      {item.description && <p class="menu-list__desc">{item.description}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {section.layout === 'gelato' && section.items.length === 0 && (
+          <a class="menu-visit rv" href={localePath(lang, '/chi-siamo#dove-siamo')}>{L.menu.visitUs}</a>
+        )}
+        {section.note && <p class="gelato-footer rv">{section.note}</p>}
+      </section>
+    ))}
+
+  <!-- Page-specific: hero carousel + parallax -->
+  <script is:inline>
+    // Hero carousel
+    const slides = document.querySelectorAll('.hero__slide');
+    if (slides.length) {
+      let currentSlide = 0;
+      setInterval(() => {
+        slides[currentSlide].classList.remove('hero__slide--active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        const next = slides[currentSlide];
+        next.classList.add('hero__slide--active');
+        const img = next.querySelector('img');
+        img.style.animation = 'none';
+        img.offsetHeight;
+        img.style.animation = '';
+      }, 6000);
+    }
+
+    // Hero parallax on mouse
+    const heroEl = document.querySelector('.hero');
+    const brandEl = document.querySelector('.hero__brand');
+    if (heroEl && window.matchMedia('(min-width: 769px)').matches) {
+      heroEl.addEventListener('mousemove', (e) => {
+        const rect = heroEl.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        if (brandEl) brandEl.style.transform = `translate(${x * -6}px, ${y * -4}px)`;
+      });
+      heroEl.addEventListener('mouseleave', () => {
+        if (brandEl) brandEl.style.transform = '';
+      });
+    }
+  </script>
+
+</BaseLayout>

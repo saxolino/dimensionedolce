@@ -7,7 +7,7 @@
    ------------------------------------------------ */
 const hdr = document.getElementById('hdr');
 if (hdr) {
-  const isHomepage = window.location.pathname === '/' || window.location.pathname === '/index.html';
+  const isHomepage = /^\/(en\/?)?(index\.html)?$/.test(window.location.pathname);
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
   const updateHeaderState = () => {
@@ -189,6 +189,8 @@ document.querySelectorAll('a[href]').forEach(link => {
     e.preventDefault();
     document.body.classList.add('is-leaving');
     const nextUrl = new URL(href, window.location.origin);
+    // Cambiando lingua si resta nella stessa sezione della pagina.
+    if (link.classList.contains('lang-switch__link') && !nextUrl.hash) nextUrl.hash = window.location.hash;
     const currentParams = new URLSearchParams(window.location.search);
     currentParams.forEach((value, key) => {
       if (key.startsWith('sanity-') || key === 'preview') {

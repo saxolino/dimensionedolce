@@ -1,0 +1,920 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactFrom, mapQuery } from '../data/contact';
+import { businessLd, seoText } from '../lib/seo';
+import { stegaClean } from '@sanity/client/stega';
+import { fetchSanity } from '../lib/sanity';
+import { aboutPageQuery, homePageQuery, siteSettingsQuery } from '../lib/queries';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props { lang?: Lang }
+const { lang = 'it' } = Astro.props;
+const L = t(lang);
+const en = lang === 'en';
+const preview = false;
+const [page, settings, home] = await Promise.all([
+  fetchSanity<any>(aboutPageQuery, preview),
+  fetchSanity<any>(siteSettingsQuery, preview),
+  fetchSanity<any>(homePageQuery, preview),
+]);
+const contact = contactFrom(stegaClean(settings));
+
+// Il testo di benvenuto si modifica nel CMS, in Homepage → Benvenuti.
+// In inglese si usano sempre i testi del dizionario (src/i18n/ui.ts).
+const WELCOME = { title: L.about.welcomeTitle, text: L.about.welcomeText };
+// La versione senza accenti ancora salvata nel CMS viene mostrata corretta.
+const plain = (t: string) => stegaClean(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+const welcomeText = !en && home?.benvenuti?.text && plain(home.benvenuti.text) !== plain(WELCOME.text) ? home.benvenuti.text : WELCOME.text;
+const welcomeTitle = (!en && home?.benvenuti?.title) || WELCOME.title;
+const role = (r: string) => L.about.roles[stegaClean(r)] || r;
+const days = (d: string) => L.about.days[stegaClean(d)] || d;
+const time = (x: string) => (stegaClean(x) === 'chiuso' ? L.about.closed : x);
+
+type Chef = { name: string; role: string; bio?: string; portrait?: string };
+
+const TEAM: Chef[] = [
+  { name: 'Patrizio Evangelista', role: 'Mastro Pasticcere', portrait: '/assets/img/team/patrizio-evangelista.jpg' },
+  { name: 'Daniele Micozzi', role: 'Specialista caffetteria e mixology', portrait: '/assets/img/team/micozzi.jpg' },
+];
+
+// La foto caricata nel CMS ha la precedenza su quella locale.
+const chefs: Chef[] = page?.chefs?.length
+  ? page.chefs.map((c: any) => ({
+      name: c.name,
+      role: c.role,
+      bio: en ? undefined : c.bio,
+      portrait: (c.portrait?.asset?.url && `${c.portrait.asset.url}?w=1000&fit=max&auto=format&q=75`) || TEAM.find((t) => t.name === stegaClean(c.name))?.portrait,
+    }))
+  : TEAM;
+---
+
+<BaseLayout
+  lang={lang}
+  title={en ? L.about.title : seoText(page?.seoTitle, L.about.title)}
+  description={(() => {
+    const generated = L.about.description(contact.street, contact.locality, contact.hours.map((h) => `${days(h.days)}: ${time(h.time)}`).join('; '), contact.phone);
+    return en ? generated : seoText(page?.seoDescription, generated);
+  })()}
+  jsonLd={[businessLd(contact)]}
+  preview={preview}
+>
+
+<style is:global>
+    /* ============================================================
+       LA PASTICCERIA — Editorial About Page
+       ============================================================ */
+
+    /* ---------- HERO ---------- */
+    .p-hero {
+      position: relative;
+      height: 85vh;
+      min-height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .p-hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .p-hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.4) saturate(0.8);
+    }
+
+    .p-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 25, 24, 0.95) 0%,
+        rgba(30, 25, 24, 0.3) 40%,
+        rgba(30, 25, 24, 0.1) 100%
+      );
+      z-index: 1;
+    }
+
+    .p-hero__content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 40px 80px;
+      max-width: 800px;
+    }
+
+    .p-hero__label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--oro);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    }
+
+    .p-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 400;
+      color: var(--bianco);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+    }
+
+    .p-hero__title em {
+      font-style: italic;
+    }
+
+    .p-hero__line {
+      width: 60px;
+      height: 1px;
+      background: var(--oro);
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- INTRO QUOTE ---------- */
+    .p-quote {
+      background: var(--nero);
+      padding: 100px 40px;
+      text-align: center;
+    }
+
+    .p-quote__text {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--bianco);
+      line-height: 1.6;
+      max-width: 700px;
+      margin: 0 auto 32px;
+    }
+
+    .p-quote__attr {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--oro);
+    }
+
+    /* ---------- STORIA (Timeline) ---------- */
+    .p-storia {
+      background: var(--crema);
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .p-storia__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .p-storia__header {
+      text-align: center;
+      margin-bottom: 100px;
+    }
+
+    .p-storia__label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--oro-scuro);
+      margin-bottom: 20px;
+    }
+
+    .p-storia__title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.15;
+    }
+
+    .p-storia__title em { font-style: italic; }
+
+    /* Timeline block — alternating layout */
+    .p-epoch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 80px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .p-epoch:last-child { margin-bottom: 0; }
+
+    .p-epoch--reverse .p-epoch__visual { order: 2; }
+    .p-epoch--reverse .p-epoch__content { order: 1; }
+
+    .p-epoch__visual {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 4 / 5;
+    }
+
+    .p-epoch__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-epoch__visual:hover img {
+      transform: scale(1.04);
+    }
+
+    .p-epoch__year {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 8vw, 120px);
+      font-weight: 400;
+      color: var(--oro);
+      opacity: 0.15;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .p-epoch__subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--testo);
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+
+    .p-epoch__text {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--testo-light);
+    }
+
+    .p-epoch__divider {
+      width: 40px;
+      height: 1px;
+      background: var(--oro);
+      margin-top: 32px;
+    }
+
+    /* ---------- LABORATORIO (Full-bleed dark) ---------- */
+    .p-lab {
+      background: var(--nero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p-lab__image {
+      width: 100%;
+      height: 70vh;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p-lab__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p-lab__image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        var(--nero) 100%
+      );
+    }
+
+    .p-lab__content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 40px 120px;
+      text-align: center;
+      position: relative;
+      margin-top: -80px;
+      z-index: 1;
+    }
+
+    .p-lab__label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--oro);
+      margin-bottom: 24px;
+    }
+
+    .p-lab__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      color: var(--bianco);
+      line-height: 1.2;
+      margin-bottom: 40px;
+    }
+
+    .p-lab__title em { font-style: italic; }
+
+    .p-lab__text {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .p-lab__line {
+      width: 60px;
+      height: 1px;
+      background: var(--oro);
+      margin: 48px auto 0;
+      opacity: 0.5;
+    }
+
+    /* ---------- MAESTRI (Chefs) ---------- */
+    .benvenuti {
+      background: var(--bianco);
+      padding: 112px 60px;
+      text-align: center;
+    }
+
+    .benvenuti__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 42px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .benvenuti__text {
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--testo-light);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .benvenuti__divider {
+      width: 60px;
+      height: 1px;
+      background: var(--pistacchio);
+      margin: 48px auto 0;
+    }
+
+    .p-maestri {
+      background: var(--crema);
+      padding: 120px 0;
+    }
+
+    .p-maestri__header {
+      text-align: center;
+      margin-bottom: 80px;
+      padding: 0 40px;
+    }
+
+    .p-maestri__label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--oro-scuro);
+      margin-bottom: 20px;
+    }
+
+    .p-maestri__title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      color: var(--testo);
+      line-height: 1.15;
+    }
+
+    .p-maestri__title em { font-style: italic; }
+
+    .p-maestri__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .p-chef {
+      text-align: center;
+    }
+
+    .p-chef__portrait {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 3 / 4;
+      margin-bottom: 32px;
+      background: var(--bianco);
+    }
+
+    .p-chef__portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-chef:hover .p-chef__portrait img {
+      transform: scale(1.04);
+    }
+
+    .p-chef__name {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 2.5vw, 31px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--testo);
+      margin-bottom: 8px;
+    }
+
+    .p-chef__role {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oro-scuro);
+      margin-bottom: 20px;
+    }
+
+    .p-chef__bio {
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--testo-light);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* ---------- CTA BAND ---------- */
+    .p-cta {
+      background: var(--cioccolato);
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .p-cta__title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--bianco);
+      margin-bottom: 32px;
+      line-height: 1.3;
+    }
+
+    .p-cta__btn {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--nero);
+      background: var(--oro);
+      padding: 16px 48px;
+      text-decoration: none;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .p-cta__btn:hover {
+      background: var(--bianco);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .p-epoch {
+        gap: 32px 48px;
+        margin-bottom: 80px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .p-hero {
+        height: 70vh;
+        min-height: 400px;
+      }
+
+      .p-hero__content {
+        padding: 0 20px 60px;
+      }
+
+      .p-quote {
+        padding: 64px 24px;
+      }
+
+      .p-storia {
+        padding: 80px 0;
+      }
+
+      .p-storia__inner {
+        padding: 0 24px;
+      }
+
+      .p-storia__header {
+        margin-bottom: 64px;
+      }
+
+      .p-epoch {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 64px;
+      }
+
+      .p-epoch--reverse .p-epoch__visual { order: 0; }
+      .p-epoch--reverse .p-epoch__content { order: 0; }
+
+      .p-epoch__visual {
+        aspect-ratio: 16 / 10;
+      }
+
+      .p-epoch__year {
+        font-size: 64px;
+      }
+
+      .p-lab__image {
+        height: 50vh;
+      }
+
+      .p-lab__content {
+        padding: 0 24px 80px;
+      }
+
+      .benvenuti { padding: 72px 24px; }
+      .p-maestri {
+        padding: 80px 0;
+      }
+
+      .p-maestri__header {
+        margin-bottom: 48px;
+        padding: 0 24px;
+      }
+
+      .p-maestri__grid {
+        grid-template-columns: 1fr;
+        gap: 64px;
+        padding: 0 24px;
+      }
+
+      .p-cta {
+        padding: 64px 24px;
+      }
+    }
+
+    /* ---------- CHI SIAMO GALLERY ---------- */
+    .cs-gal {
+      background: var(--bianco);
+    }
+    .cs-gal__track {
+      display: flex;
+      gap: 6px;
+      padding: 0 clamp(16px, 4vw, 60px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+      scrollbar-width: none;
+      height: 620px;
+    }
+    .cs-gal__track::-webkit-scrollbar { display: none; }
+    .cs-gal__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+    .cs-gal__item {
+      flex-shrink: 0;
+      width: calc(33.333% - 4px);
+      height: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .cs-gal__item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cs-gal__item:hover img { transform: scale(1.06); }
+    .cs-gal__progress {
+      width: 120px; height: 2px;
+      background: rgba(0,0,0,0.08);
+      margin: 24px auto 0;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .cs-gal__progress-fill {
+      height: 100%;
+      background: var(--pistacchio);
+      border-radius: 1px;
+      width: 33.3%;
+      transition: transform 0.15s ease-out;
+    }
+
+    /* ---------- LA NOSTRA STORIA ---------- */
+    .cs-gal + .menu-nav { margin-top: 0; }
+    /* On larger screens the header already has these links */
+    @media (min-width: 769px) { .cs-gal + .menu-nav { display: none; } }
+    #maestri, #contattaci, #dove-siamo { scroll-margin-top: 112px; }
+
+    .cs-contact {
+      padding: 104px 40px;
+      text-align: center;
+      background: var(--crema);
+    }
+    .cs-contact--white { background: var(--bianco); }
+    .cs-contact__title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--testo);
+      margin-bottom: 48px;
+    }
+    .cs-contact__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 960px;
+      margin: 0 auto 48px;
+    }
+    .cs-contact__list dt {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--testo-light);
+      margin-bottom: 10px;
+    }
+    .cs-contact__list dd {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--testo);
+    }
+    .cs-contact__line { display: block; }
+    .cs-contact__address {
+      font-size: 19px;
+      line-height: 1.7;
+      color: var(--testo);
+      margin: -16px auto 32px;
+    }
+    .cs-contact__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .cs-contact__btn {
+      padding: 16px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--cioccolato-deep);
+      border-radius: 2px;
+      background: var(--cioccolato-deep);
+      color: var(--bianco);
+      transition: opacity 0.3s;
+    }
+    .cs-contact__btn--line { background: transparent; color: var(--testo); }
+    /* "Chiamaci" serve solo dove si può telefonare; altrove il numero è ben visibile */
+    @media (hover: hover) and (pointer: fine) {
+      .cs-contact__actions:has(> .cs-contact__btn--call) { display: none; }
+      .cs-contact__list:last-of-type { margin-bottom: 0; }
+      .cs-contact__phone { font-size: 22px; line-height: 1.3; }
+    }
+    .cs-contact__note {
+      font-size: 14px;
+      color: var(--testo-light);
+      margin-top: 16px;
+    }
+    button.cs-contact__btn { font-family: inherit; cursor: pointer; }
+    .cs-contact__btn:hover { opacity: 0.8; }
+    .cs-where {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      align-items: center;
+      gap: 56px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .cs-where__info .cs-contact__address { margin-bottom: 0; }
+    .cs-where__map {
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      border: 1px solid #d5d0ca;
+      border-radius: 2px;
+      background: var(--crema);
+    }
+    .cs-where__map img,
+    .cs-where__map iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+    .cs-where__map img { filter: saturate(0.6); }
+    .cs-where__map .cs-contact__btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: auto;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+    }
+    .cs-where__credit {
+      position: absolute;
+      right: 0; bottom: 0;
+      padding: 2px 8px;
+      font-size: 11px;
+      background: rgba(255,255,255,0.85);
+      color: var(--testo);
+    }
+    .cs-where + .cs-contact__note { max-width: 1100px; margin: 10px auto 0; text-align: right; }
+
+    @media (max-width: 768px) {
+      .cs-gal__track { height: 360px; }
+      .cs-gal__item { width: 75%; }
+      #maestri, #contattaci, #dove-siamo { scroll-margin-top: 104px; }
+      .cs-contact { padding: 72px 24px; }
+      .cs-contact__list { grid-template-columns: 1fr; gap: 28px; }
+      .cs-contact__btn { width: 100%; }
+      .cs-where { grid-template-columns: 1fr; gap: 40px; }
+      .cs-where__map { height: 340px; }
+      .cs-where + .cs-contact__note { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .p-maestri__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      .p-hero__label,
+      .p-hero__title,
+      .p-hero__line {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    }
+</style>
+
+  <!-- ========== GALLERY — drag-scroll ========== -->
+  <section class="cs-gal" style="padding-top:89px;">
+    <div class="cs-gal__track" id="galTrack">
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/17_Trancio_tre_cioccolati.webp" alt="Trancio Tre Cioccolati" loading="lazy">
+      </div>
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/11_Pera_trompe_loeil.webp" alt="Pera Trompe-l'oeil" loading="lazy">
+      </div>
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/03_Bomboloni_allo_zucchero.webp" alt="Bomboloni allo Zucchero" loading="lazy">
+      </div>
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/10_Pera_al_cioccolato.webp" alt="Pera al Cioccolato" loading="lazy">
+      </div>
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/04_Pain_au_chocolat_spirale.webp" alt="Pain au Chocolat" loading="lazy">
+      </div>
+      <div class="cs-gal__item">
+        <img src="/assets/img/products/18_Monoporzione_albicocca.webp" alt="Monoporzione all'Albicocca" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <nav class="menu-nav" aria-label={L.about.sections}>
+    <a class="menu-nav__link" href="#maestri">{L.nav.team}</a>
+    <a class="menu-nav__link" href="#contattaci">{L.nav.contact}</a>
+    <a class="menu-nav__link" href="#dove-siamo">{L.nav.where}</a>
+  </nav>
+
+  <!-- ========== BENVENUTI ========== -->
+  <section class="benvenuti" id="maestri">
+    <h1 class="benvenuti__title rv">{welcomeTitle}</h1>
+    <p class="benvenuti__text rv rv-d1">{welcomeText}</p>
+    <div class="benvenuti__divider rv rv-d2"></div>
+  </section>
+
+  <!-- ========== MAESTRI PASTICCERI ========== -->
+  <section class="p-maestri">
+    <div class="p-maestri__header rv">
+      <span class="p-maestri__label">{L.about.kicker}</span>
+      <h2 class="p-maestri__title" set:html={L.about.teamTitle} />
+    </div>
+
+    <div class="p-maestri__grid">
+      {chefs.map((chef, i) => (
+        <div class={`p-chef rv rv-d${i + 1}`}>
+          {chef.portrait && (
+            <div class="p-chef__portrait">
+              <img src={chef.portrait} alt={chef.name} loading="lazy" decoding="async">
+            </div>
+          )}
+          <h3 class="p-chef__name">{chef.name}</h3>
+          <p class="p-chef__role">{role(chef.role)}</p>
+          {chef.bio && <p class="p-chef__bio">{chef.bio}</p>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ========== CONTATTACI ========== -->
+  <section class="cs-contact cs-contact--white" id="contattaci">
+    <h2 class="cs-contact__title rv">{L.nav.contact}</h2>
+    <dl class="cs-contact__list rv rv-d1">
+      <div>
+        <dt>{L.about.phone}</dt>
+        <dd class="cs-contact__phone"><a href={contact.phoneHref}>{contact.phone}</a></dd>
+      </div>
+      <div>
+        <dt>{L.about.email}</dt>
+        <dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : L.about.emailSoon}</dd>
+      </div>
+      <div>
+        <dt>{L.about.hours}</dt>
+        <dd>{contact.hours.map((h) => <span class="cs-contact__line">{days(h.days)}: {time(h.time)}</span>)}</dd>
+      </div>
+    </dl>
+    <div class="cs-contact__actions rv rv-d2">
+      <a class="cs-contact__btn cs-contact__btn--call" href={contact.phoneHref}>{L.about.call}</a>
+    </div>
+  </section>
+
+  <!-- ========== DOVE SIAMO ========== -->
+  <section class="cs-contact" id="dove-siamo">
+    <div class="cs-where">
+      <div class="cs-where__info">
+        <h2 class="cs-contact__title rv">{L.nav.where}</h2>
+        <p class="cs-contact__address rv rv-d1">{contact.street}<br>{contact.city}<br>{en && stegaClean(contact.country) === 'Italia' ? L.about.country : contact.country}</p>
+      </div>
+      <div class="cs-where__map" id="whereMap">
+        {/* L'immagine mostra la zona di Via San Giacomo: se cambia l'indirizzo va sostituita. */}
+        <img src="/assets/img/mappa-centobuchi.jpg" alt={L.about.mapAlt} width="900" height="780" loading="lazy">
+        <button class="cs-contact__btn" type="button" id="showMap" data-src={`https://www.google.com/maps?q=${mapQuery(contact)}&output=embed`} data-title={L.about.mapTitle}>{L.about.showMap}</button>
+        <span class="cs-where__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
+      </div>
+    </div>
+    <p class="cs-contact__note" id="mapNote">{L.about.mapNote}</p>
+  </section>
+
+  <script is:inline>
+    // La mappa si carica solo su richiesta: pagina più veloce e nessun dato a Google prima del tocco.
+    const showMap = document.getElementById('showMap');
+    showMap.addEventListener('click', () => {
+      const map = document.createElement('iframe');
+      map.title = showMap.dataset.title;
+      map.src = showMap.dataset.src;
+      document.getElementById('whereMap').replaceChildren(map);
+      document.getElementById('mapNote').remove();
+    });
+  </script>
+
+</BaseLayout>

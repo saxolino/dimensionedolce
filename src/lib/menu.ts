@@ -1,15 +1,17 @@
 import { stegaClean } from '@sanity/client/stega';
 import { MENU, type MenuItem, type MenuSection } from '../data/menu';
+import { menuEn } from '../i18n/menu-en';
+import type { Lang } from '../i18n/ui';
 
 const isPrice = (p: unknown): p is number => typeof p === 'number' && Number.isFinite(p);
 
 export const euro = (n: number) => `€${n.toFixed(2)}`;
 
 /** Prezzo da mostrare: il più basso tra le varianti, oppure il prezzo del prodotto. */
-export function priceLabel(item: MenuItem): string | undefined {
+export function priceLabel(item: MenuItem, lang: Lang = 'it'): string | undefined {
   const prices = item.variants?.length ? item.variants.map((v) => v.price) : isPrice(item.price) ? [item.price] : [];
   if (!prices.length) return undefined;
-  const from = new Set(prices).size > 1 ? 'da ' : '';
+  const from = new Set(prices).size > 1 ? (lang === 'en' ? 'from ' : 'da ') : '';
   return `${from}${euro(Math.min(...prices))}${item.unit ? ` ${item.unit}` : ''}`;
 }
 
@@ -49,8 +51,32 @@ function withIds(sections: MenuSection[]): MenuSection[] {
 const onlyWithPhoto = (s: MenuSection): MenuSection =>
   s.layout === 'gelato' ? { ...s, items: s.items.filter((item) => item.image) } : s;
 
+/** Testi del menu in inglese; ancore e nomi dei prodotti restano quelli italiani. */
+const tr = (text: string | undefined) => (text ? menuEn(stegaClean(text)) : text);
+function toEnglish(sections: MenuSection[]): MenuSection[] {
+  return sections.map((s) => ({
+    ...s,
+    title: tr(s.title) || s.title,
+    subtitle: tr(s.subtitle),
+    intro: tr(s.intro),
+    itemsTitle: tr(s.itemsTitle),
+    note: tr(s.note),
+    items: s.items.map((it) => ({ ...it, description: tr(it.description), unit: tr(it.unit), gelatoKicker: tr(it.gelatoKicker) })),
+    lists: s.lists?.map((l) => ({
+      title: tr(l.title) || l.title,
+      items: l.items.map((it) => ({ ...it, name: tr(it.name) || it.name, description: tr(it.description) })),
+    })),
+  }));
+}
+
+/** Sezioni del menu nella lingua indicata (italiano se non specificata). */
+export function menuSections(page: any, lang: Lang = 'it'): MenuSection[] {
+  const sections = menuSectionsIt(page);
+  return lang === 'en' ? toEnglish(sections) : sections;
+}
+
 /** Sezioni dal CMS; se il CMS è vuoto, il menu locale in src/data/menu.ts. */
-export function menuSections(page: any): MenuSection[] {
+function menuSectionsIt(page: any): MenuSection[] {
   if (!page?.sections?.length) return withIds(MENU.map(onlyWithPhoto));
   const used = new Set<string>();
   return withIds(page.sections.map((s: any, i: number) => {
