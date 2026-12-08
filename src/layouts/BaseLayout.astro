@@ -137,22 +137,23 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`;
         <a href={to('/chi-siamo#contattaci')}>{L.nav.contact}</a>
         <span class="ftr__nav-sep">|</span>
         <a href={to('/chi-siamo#dove-siamo')}>{L.nav.where}</a>
+        <span class="ftr__nav-sep">|</span>
+        <a href={to('/privacy')}>Privacy Policy</a>
+        <span class="ftr__nav-sep">|</span>
+        <a href={to('/cookie-policy')}>Cookie Policy</a>
       </nav>
       <a href="https://instagram.com/dimensionedolce" class="ftr__ig" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
       </a>
-      <p class="ftr__copy rv rv-d2">&copy; 2026 Dimensione Dolce &mdash; {L.footer.copy}</p>
       <div class="ftr__notes">
         <p>{L.footer.prices}</p>
         <p>{L.footer.ai}</p>
         <p>{L.footer.allergens}</p>
       </div>
-      <div class="ftr__legal">
-        <a href={to('/privacy')}>Privacy Policy</a>
-        <span class="ftr__nav-sep">|</span>
-        <a href={to('/cookie-policy')}>Cookie Policy</a>
+      <div class="ftr__bottom">
+        <p class="ftr__copy">&copy; 2026 Dimensione Dolce &mdash; {L.footer.copy}</p>
+        <p class="ftr__credit">{L.footer.credit} <a href="https://www.spinozzidesign.com" target="_blank" rel="noopener">Spinozzi Design</a></p>
       </div>
-      <p class="ftr__credit">{L.footer.credit} <a href="https://www.spinozzidesign.com" target="_blank" rel="noopener">Spinozzi Design</a></p>
     </footer>
   </div>
 

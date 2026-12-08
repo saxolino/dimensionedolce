@@ -630,3 +630,17 @@ body.is-leaving {
 .ftr__credit a { border-bottom: 1px solid currentColor; padding-bottom: 1px; transition: opacity 0.3s; }
 .ftr__credit a:hover { opacity: 0.6; }
 @media (max-width: 768px) { .ftr__credit a { display: inline-block; padding: 12px 0 1px; } }
+
+/* Footer ordinato: link (anche legali) su una riga, note, poi riga finale copyright + firma */
+.ftr__notes { max-width: 640px; margin: 0 auto; }
+.ftr__ig { margin-bottom: 40px; }
+.ftr__bottom {
+  max-width: 960px; margin: 48px auto 0; padding-top: 24px;
+  border-top: 1px solid rgba(44,35,34,0.15);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
+}
+.ftr__bottom .ftr__copy, .ftr__bottom .ftr__credit { margin: 0; font-size: 11px; letter-spacing: 0.04em; }
+@media (max-width: 768px) {
+  .ftr__bottom { flex-direction: column; justify-content: center; margin-top: 36px; gap: 4px; }
+  .ftr__credit a { padding-top: 8px; }
+}
