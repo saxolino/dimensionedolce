@@ -27,6 +27,7 @@ const it = {
   switchLabel: 'Lingua',
   footer: {
     copy: 'Tutti i diritti riservati',
+    prices: 'I prezzi indicati sul sito sono aggiornati periodicamente e possono variare: fanno fede i prezzi esposti nel menu in negozio.',
     ai: "Le immagini dei prodotti hanno scopo illustrativo e alcune sono state realizzate con l'intelligenza artificiale: il prodotto servito può differire nell'aspetto.",
     allergens: 'Allergie o intolleranze? Chiedi al nostro personale: le informazioni sugli allergeni presenti in ogni prodotto sono disponibili su richiesta (Reg. UE 1169/2011).',
   },
@@ -114,6 +115,7 @@ const en: Dict = {
   switchLabel: 'Language',
   footer: {
     copy: 'All rights reserved',
+    prices: 'Prices shown on this website are updated periodically and may change: please refer to the menu in store for current prices.',
     ai: 'Product images are for illustration only and some were created with artificial intelligence: the product served may look different.',
     allergens: 'Allergies or intolerances? Please ask our staff: information on the allergens in every product is available on request (EU Reg. 1169/2011).',
   },
