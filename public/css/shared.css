@@ -649,3 +649,8 @@ body.is-leaving {
 /* Testi piccoli più leggibili (contrasto minimo 4.5:1) */
 .ftr__notes, .ftr__bottom .ftr__copy, .ftr__bottom .ftr__credit { opacity: 0.85; }
 .lang-switch__link { color: rgba(255,255,255,0.6); }
+
+/* Note legali: un unico paragrafo largo quanto la riga sotto, appoggiato sopra la linea */
+.ftr__notes { max-width: 960px; margin: 0 auto; text-wrap: pretty; }
+.ftr__bottom { margin-top: 20px; }
+@media (max-width: 768px) { .ftr__bottom { margin-top: 20px; } }
