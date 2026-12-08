@@ -11,6 +11,7 @@
   --magenta-dark: #A3AA42;
   --pistacchio: #BBC25C;
   --pistacchio-scuro: #A3AA42;
+  --pistacchio-testo: #6E7428; /* verde leggibile per testi su fondo chiaro */
   --cioccolato: #382E2C;
   --cioccolato-deep: #2C2322;
   --crema: #F2F1F0;
@@ -560,11 +561,11 @@ body.is-leaving {
 .menu-nav__link { -webkit-tap-highlight-color: transparent; }
 .menu-nav__link[aria-current],
 .menu-nav__link:active {
-  color: var(--pistacchio-scuro);
+  color: var(--pistacchio-testo);
   box-shadow: inset 0 -2px 0 var(--pistacchio);
 }
 @media (hover: hover) {
-  .menu-nav__link:hover { color: var(--pistacchio-scuro); }
+  .menu-nav__link:hover { color: var(--pistacchio-testo); }
 }
 @media (max-width: 768px) {
   .menu-nav { top: 56px; margin-top: 65px; justify-content: flex-start; gap: 28px; }
@@ -644,3 +645,7 @@ body.is-leaving {
   .ftr__bottom { flex-direction: column; justify-content: center; margin-top: 36px; gap: 4px; }
   .ftr__credit a { padding-top: 8px; }
 }
+
+/* Testi piccoli più leggibili (contrasto minimo 4.5:1) */
+.ftr__notes, .ftr__bottom .ftr__copy, .ftr__bottom .ftr__credit { opacity: 0.85; }
+.lang-switch__link { color: rgba(255,255,255,0.6); }
