@@ -46,7 +46,7 @@ export function businessLd(contact: Contact) {
     vatID: 'IT02584920447',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/assets/img/icon-180.png`,
-    image: `${SITE_URL}/assets/img/og-dimensione-dolce.jpg`,
+    image: `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`,
     telephone: contact.phone,
     ...(contact.email ? { email: contact.email } : {}),
     address: {
