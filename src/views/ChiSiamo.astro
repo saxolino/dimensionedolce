@@ -27,8 +27,6 @@ const plain = (t: string) => stegaClean(t).normalize('NFD').replace(/[\u0300-\u0
 const welcomeText = !en && home?.benvenuti?.text && plain(home.benvenuti.text) !== plain(WELCOME.text) ? home.benvenuti.text : WELCOME.text;
 const welcomeTitle = (!en && home?.benvenuti?.title) || WELCOME.title;
 const role = (r: string) => L.about.roles[stegaClean(r)] || r;
-const days = (d: string) => L.about.days[stegaClean(d)] || d;
-const time = (x: string) => (stegaClean(x) === 'chiuso' ? L.about.closed : x);
 
 type Chef = { name: string; role: string; bio?: string; portrait?: string };
 
@@ -52,7 +50,7 @@ const chefs: Chef[] = page?.chefs?.length
   lang={lang}
   title={en ? L.about.title : seoText(page?.seoTitle, L.about.title)}
   description={(() => {
-    const generated = L.about.description(contact.street, contact.locality, contact.hours.map((h) => `${days(h.days)}: ${time(h.time)}`).join('; '), contact.phone);
+    const generated = L.about.description(contact.street, contact.locality, contact.phone);
     return en ? generated : seoText(page?.seoDescription, generated);
   })()}
   jsonLd={[businessLd(contact)]}
@@ -877,10 +875,6 @@ const chefs: Chef[] = page?.chefs?.length
       <div>
         <dt>{L.about.email}</dt>
         <dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : L.about.emailSoon}</dd>
-      </div>
-      <div>
-        <dt>{L.about.hours}</dt>
-        <dd>{contact.hours.map((h) => <span class="cs-contact__line">{days(h.days)}: {time(h.time)}</span>)}</dd>
       </div>
     </dl>
     <div class="cs-contact__actions rv rv-d2">
