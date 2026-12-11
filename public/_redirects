@@ -1,0 +1,14 @@
+# Pagine non ancora attive: rimandano subito altrove (vedi SHOP_ENABLED / ORDERS_ENABLED nelle pagine).
+# Per riattivare il negozio, togliere le righe del negozio.
+/ordina /menu 302
+/ordina.html /menu 302
+/shop / 302
+/shop.html / 302
+/product-cioccolato / 302
+/product-cioccolato.html / 302
+/product-crema / 302
+/product-crema.html / 302
+/product-pistacchio / 302
+/product-pistacchio.html / 302
+/spedizioni-faq / 302
+/spedizioni-faq.html / 302

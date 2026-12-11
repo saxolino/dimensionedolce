@@ -1,6 +1,11 @@
 ---
 export const prerender = true;
 import ShopLayout from '../layouts/ShopLayout.astro';
+
+// Negozio online non ancora attivo (Shopify non collegato): la pagina rimanda alla home.
+// Per riattivarlo: collegare Shopify in public/js/shopify.js e mettere true qui e in public/_redirects.
+const SHOP_ENABLED: boolean = false;
+if (!SHOP_ENABLED) return Astro.redirect('/', 302);
 ---
 <ShopLayout
   title="Spedizioni e FAQ | Dimensione Dolce"
