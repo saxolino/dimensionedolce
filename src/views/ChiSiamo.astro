@@ -680,9 +680,10 @@ const chefs: Chef[] = page?.chefs?.length
       margin-bottom: 48px;
     }
     .cs-contact__list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px 96px;
       max-width: 960px;
       margin: 0 auto 48px;
     }
@@ -782,7 +783,7 @@ const chefs: Chef[] = page?.chefs?.length
       .cs-gal__item { width: 75%; }
       #maestri, #contattaci, #dove-siamo { scroll-margin-top: 104px; }
       .cs-contact { padding: 72px 24px; }
-      .cs-contact__list { grid-template-columns: 1fr; gap: 28px; }
+      .cs-contact__list { flex-direction: column; gap: 28px; }
       .cs-contact__btn { width: 100%; }
       .cs-where { grid-template-columns: 1fr; gap: 40px; }
       .cs-where__map { height: 340px; }
@@ -873,10 +874,11 @@ const chefs: Chef[] = page?.chefs?.length
         <dt>{L.about.phone}</dt>
         <dd class="cs-contact__phone"><a href={contact.phoneHref}>{contact.phone}</a></dd>
       </div>
-      <div>
+      {/* Compare da sola quando c'è un'email attiva in src/data/contact.ts o nel CMS. */}
+      {contact.email && <div>
         <dt>{L.about.email}</dt>
-        <dd>{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : L.about.emailSoon}</dd>
-      </div>
+        <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+      </div>}
     </dl>
     <div class="cs-contact__actions rv rv-d2">
       <a class="cs-contact__btn cs-contact__btn--call" href={contact.phoneHref}>{L.about.call}</a>
