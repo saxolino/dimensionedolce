@@ -654,3 +654,9 @@ body.is-leaving {
 .ftr__notes { max-width: 960px; margin: 0 auto; text-wrap: pretty; }
 .ftr__bottom { margin-top: 20px; }
 @media (max-width: 768px) { .ftr__bottom { margin-top: 20px; } }
+
+/* Dati della società, sotto le note */
+.ftr__company { margin-top: 12px; }
+.ftr__company span { white-space: nowrap; }
+.ftr__company a { border-bottom: 1px solid currentColor; }
+@media (max-width: 480px) { .ftr__company span { white-space: normal; } }

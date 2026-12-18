@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyDetails from '../components/CompanyDetails.astro';
 import type { Lang } from '../i18n/ui';
 
 interface Props { lang?: Lang }
@@ -105,12 +106,7 @@ const en = lang === 'en';
       <p class="legal__date rv rv-d1">Last updated: 18 December 2026</p>
 
       <h2 class="rv rv-d1">1. Data controller</h2>
-      <p class="rv rv-d2">
-        D&amp;P S.R.L. (Dimensione Dolce)<br>
-        VAT no. 02584920447<br>
-        Via San Giacomo, 4 &mdash; 63076 Centobuchi (AP), Italy<br>
-        Phone: <a href="tel:+390735363323">+39 0735 363323</a>
-      </p>
+      <CompanyDetails lang={lang} />
 
       <h2 class="rv rv-d1">2. Legal basis and purposes of processing</h2>
       <p class="rv rv-d2">Personal data is processed on the basis of:</p>
@@ -153,7 +149,7 @@ const en = lang === 'en';
         <li>Request data portability</li>
         <li>Lodge a complaint with the Italian data protection authority (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>)</li>
       </ul>
-      <p class="rv rv-d2">To exercise these rights, call <a href="tel:+390735363323">+39 0735 363323</a> or write by post to the address shown in section 1.</p>
+      <p class="rv rv-d2">To exercise these rights, call <a href="tel:+390735363323">+39 0735 363323</a>, or write to the PEC address or by post to the registered office shown in section 1.</p>
 
       <h2 class="rv rv-d1">8. Cookies</h2>
       <p class="rv rv-d2">For information on how cookies are used, please see our <a href="/en/cookie-policy">Cookie Policy</a>.</p>
@@ -167,12 +163,7 @@ const en = lang === 'en';
       <p class="legal__date rv rv-d1">Ultimo aggiornamento: 18 dicembre 2026</p>
 
       <h2 class="rv rv-d1">1. Titolare del trattamento</h2>
-      <p class="rv rv-d2">
-        D&amp;P S.R.L. (Dimensione Dolce)<br>
-        P.IVA 02584920447<br>
-        Via San Giacomo, 4 &mdash; 63076 Centobuchi (AP), Italia<br>
-        Telefono: <a href="tel:+390735363323">+39 0735 363323</a>
-      </p>
+      <CompanyDetails lang={lang} />
 
       <h2 class="rv rv-d1">2. Base giuridica e finalità del trattamento</h2>
       <p class="rv rv-d2">I dati personali sono trattati sulla base di:</p>
@@ -215,7 +206,7 @@ const en = lang === 'en';
         <li>Richiedere la portabilità dei dati</li>
         <li>Presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a></li>
       </ul>
-      <p class="rv rv-d2">Per esercitare i propri diritti, chiamare il <a href="tel:+390735363323">+39 0735 363323</a> o scrivere per posta all'indirizzo indicato al punto 1.</p>
+      <p class="rv rv-d2">Per esercitare i propri diritti, chiamare il <a href="tel:+390735363323">+39 0735 363323</a> oppure scrivere alla PEC o per posta alla sede legale, indicate al punto 1.</p>
 
       <h2 class="rv rv-d1">8. Cookie</h2>
       <p class="rv rv-d2">Per informazioni sull'uso dei cookie, consultare la nostra <a href="/cookie-policy">Cookie Policy</a>.</p>

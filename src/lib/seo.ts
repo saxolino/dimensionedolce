@@ -1,4 +1,5 @@
 import { stegaClean } from '@sanity/client/stega';
+import { COMPANY } from '../data/company';
 import { type Contact } from '../data/contact';
 import type { MenuItem, MenuSection } from '../data/menu';
 import type { Lang } from '../i18n/ui';
@@ -42,8 +43,8 @@ export function businessLd(contact: Contact) {
     '@type': ['Bakery', 'CafeOrCoffeeShop', 'IceCreamShop'],
     '@id': `${SITE_URL}/#attivita`,
     name: 'Dimensione Dolce',
-    legalName: 'D&P S.R.L.',
-    vatID: 'IT02584920447',
+    legalName: COMPANY.name,
+    vatID: `IT${COMPANY.vat}`,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/assets/img/icon-180.png`,
     image: `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`,

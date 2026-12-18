@@ -1,0 +1,17 @@
+---
+// Blocco "Titolare del trattamento" delle pagine Privacy e Cookie.
+import { COMPANY } from '../data/company';
+import { CONTACT } from '../data/contact';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const en = Astro.props.lang === 'en';
+---
+<p class="rv rv-d2">
+  {COMPANY.name} (Dimensione Dolce)<br>
+  {en ? 'Registered office' : 'Sede legale'}: {COMPANY.office}{en && ', Italy'}<br>
+  {en ? 'VAT no., tax code and company register no.' : 'P.IVA, C.F. e n. iscrizione Registro Imprese'}: {COMPANY.vat}<br>
+  REA: {COMPANY.rea}<br>
+  {en ? 'Café' : 'Punto vendita'}: {CONTACT.street} &mdash; {CONTACT.city}{en && ', Italy'}<br>
+  {en ? 'Phone' : 'Telefono'}: <a href={CONTACT.phoneHref}>{CONTACT.phone}</a><br>
+  {en ? 'Certified email (PEC)' : 'PEC'}: <a href={`mailto:${COMPANY.pec}`}>{COMPANY.pec}</a>
+</p>

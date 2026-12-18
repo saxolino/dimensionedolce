@@ -27,7 +27,8 @@ const it = {
   switchLabel: 'Lingua',
   footer: {
     copy: 'Tutti i diritti riservati',
-    vat: 'P.IVA',
+    vat: 'P.IVA, C.F. e Reg. Imprese',
+    office: 'Sede legale',
     credit: 'Sito web e branding di',
     prices: "Prezzi aggiornati all'8 dicembre 2026 e soggetti a variazioni: fanno fede i prezzi esposti nel menu in negozio.",
     ai: "Le immagini dei prodotti hanno scopo illustrativo e alcune sono state realizzate con l'intelligenza artificiale: il prodotto servito può differire nell'aspetto.",
@@ -123,7 +124,8 @@ const en: Dict = {
   switchLabel: 'Language',
   footer: {
     copy: 'All rights reserved',
-    vat: 'VAT no.',
+    vat: 'VAT, tax code and company register no.',
+    office: 'Registered office',
     credit: 'Website and branding by',
     prices: 'Prices updated on 8 December 2026 and subject to change: please refer to the menu in store for current prices.',
     ai: 'Product images are for illustration only and some were created with artificial intelligence: the product served may look different.',

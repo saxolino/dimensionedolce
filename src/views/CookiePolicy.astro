@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyDetails from '../components/CompanyDetails.astro';
 import type { Lang } from '../i18n/ui';
 
 interface Props { lang?: Lang }
@@ -152,12 +153,7 @@ const en = lang === 'en';
       </ul>
 
       <h2 class="rv rv-d1">5. Data controller</h2>
-      <p class="rv rv-d2">
-        D&amp;P S.R.L. (Dimensione Dolce)<br>
-        VAT no. 02584920447<br>
-        Via San Giacomo, 4 &mdash; 63076 Centobuchi (AP), Italy<br>
-        Phone: <a href="tel:+390735363323">+39 0735 363323</a>
-      </p>
+      <CompanyDetails lang={lang} />
 
       <h2 class="rv rv-d1">6. Updates</h2>
       <p class="rv rv-d2">This Cookie Policy may be updated from time to time. The date of the last update is shown at the top.</p>
@@ -206,12 +202,7 @@ const en = lang === 'en';
       </ul>
 
       <h2 class="rv rv-d1">5. Titolare del trattamento</h2>
-      <p class="rv rv-d2">
-        D&amp;P S.R.L. (Dimensione Dolce)<br>
-        P.IVA 02584920447<br>
-        Via San Giacomo, 4 &mdash; 63076 Centobuchi (AP), Italia<br>
-        Telefono: <a href="tel:+390735363323">+39 0735 363323</a>
-      </p>
+      <CompanyDetails lang={lang} />
 
       <h2 class="rv rv-d1">6. Aggiornamenti</h2>
       <p class="rv rv-d2">Questa Cookie Policy può essere aggiornata periodicamente. La data dell'ultimo aggiornamento è indicata in alto.</p>
