@@ -112,7 +112,7 @@ const it = {
     home: 'Torna alla home',
   },
 
-  legal: { updated: 'Ultimo aggiornamento: 3 aprile 2026' },
+  legal: { updated: 'Ultimo aggiornamento: 18 dicembre 2026' },
 };
 
 type Dict = typeof it;
@@ -209,7 +209,7 @@ const en: Dict = {
     home: 'Back to the home page',
   },
 
-  legal: { updated: 'Last updated: 3 April 2026' },
+  legal: { updated: 'Last updated: 18 December 2026' },
 };
 
 export const UI: Record<Lang, Dict> = { it, en };

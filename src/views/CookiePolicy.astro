@@ -96,24 +96,33 @@ const en = lang === 'en';
 
     @media (max-width: 768px) {
       .legal { padding: 120px 24px 64px; }
+      /* Sul telefono ogni voce della tabella va a capo con la sua etichetta: niente colonne tagliate */
+      .legal thead { display: none; }
+      .legal table, .legal tbody, .legal tr, .legal td { display: block; width: 100%; }
+      .legal td { padding: 10px 0; overflow-wrap: anywhere; }
+      .legal td::before {
+        content: attr(data-label);
+        display: block; margin-bottom: 2px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      }
     }
 </style>
 
     {en ? (
     <section class="legal">
       <h1 class="legal__title rv">Cookie Policy</h1>
-      <p class="legal__date rv rv-d1">Last updated: 3 April 2026</p>
+      <p class="legal__date rv rv-d1">Last updated: 18 December 2026</p>
 
       <h2 class="rv rv-d1">1. What cookies are</h2>
       <p class="rv rv-d2">Cookies are small text files that websites save on the user's device to improve the browsing experience.</p>
 
       <h2 class="rv rv-d1">2. Cookies we use</h2>
-      <p class="rv rv-d2">This website only uses technical cookies that are necessary for it to work properly. We do not use profiling cookies or third-party cookies for marketing purposes.</p>
+      <p class="rv rv-d2">This website does not use profiling or marketing cookies. It only saves, in your browser's memory (&ldquo;local storage&rdquo;, a technology similar to cookies), the technical information shown in the table.</p>
 
       <table class="rv rv-d2">
         <thead>
           <tr>
-            <th>Cookie</th>
+            <th>Name</th>
             <th>Type</th>
             <th>Purpose</th>
             <th>Duration</th>
@@ -121,16 +130,17 @@ const en = lang === 'en';
         </thead>
         <tbody>
           <tr>
-            <td>dd_cookie_consent</td>
-            <td>Technical</td>
-            <td>Remembers your choice on the cookie banner</td>
-            <td>365 days</td>
+            <td data-label="Name">dd_cookie_consent</td>
+            <td data-label="Type">Technical</td>
+            <td data-label="Purpose">Remembers that you closed the cookie notice</td>
+            <td data-label="Duration">Until you clear your browser data</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 class="rv rv-d1">3. Third-party cookies</h2>
-      <p class="rv rv-d2">This website does not currently use third-party cookies. If analytics or marketing services are introduced in the future, this page will be updated and the user's explicit consent will be requested.</p>
+      <h2 class="rv rv-d1">3. Third-party services</h2>
+      <p class="rv rv-d2">Visitor statistics are collected with Cloudflare Web Analytics, which does not use cookies. The interactive Google Maps map loads only if you press &ldquo;Show the map&rdquo;: from that moment Google may save its own cookies (<a href="https://policies.google.com/technologies/cookies?hl=en" target="_blank" rel="noopener">how Google uses cookies</a>). More details are in our <a href="/en/privacy">Privacy Policy</a>.</p>
+      <p class="rv rv-d2">If we introduce other cookies that require consent in the future, we will update this page and ask for your consent first.</p>
 
       <h2 class="rv rv-d1">4. How to disable cookies</h2>
       <p class="rv rv-d2">You can manage your cookie preferences directly in your browser settings. Here are the guides for the main browsers:</p>
@@ -155,38 +165,39 @@ const en = lang === 'en';
     ) : (
     <section class="legal">
       <h1 class="legal__title rv">Cookie Policy</h1>
-      <p class="legal__date rv rv-d1">Ultimo aggiornamento: 3 aprile 2026</p>
+      <p class="legal__date rv rv-d1">Ultimo aggiornamento: 18 dicembre 2026</p>
 
       <h2 class="rv rv-d1">1. Cosa sono i cookie</h2>
       <p class="rv rv-d2">I cookie sono piccoli file di testo che i siti web salvano sul dispositivo dell'utente per migliorare l'esperienza di navigazione.</p>
 
       <h2 class="rv rv-d1">2. Cookie utilizzati</h2>
-      <p class="rv rv-d2">Questo sito utilizza esclusivamente cookie tecnici necessari al corretto funzionamento del sito. Non utilizziamo cookie di profilazione o di terze parti per finalita di marketing.</p>
+      <p class="rv rv-d2">Questo sito non utilizza cookie di profilazione o di marketing. Salva soltanto, nella memoria del browser (&ldquo;local storage&rdquo;, una tecnologia simile ai cookie), l'informazione tecnica indicata nella tabella.</p>
 
       <table class="rv rv-d2">
         <thead>
           <tr>
-            <th>Cookie</th>
+            <th>Nome</th>
             <th>Tipo</th>
-            <th>Finalita</th>
+            <th>Finalità</th>
             <th>Durata</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>dd_cookie_consent</td>
-            <td>Tecnico</td>
-            <td>Ricordare la scelta sul banner cookie</td>
-            <td>365 giorni</td>
+            <td data-label="Nome">dd_cookie_consent</td>
+            <td data-label="Tipo">Tecnico</td>
+            <td data-label="Finalità">Ricordare che hai chiuso l'avviso sui cookie</td>
+            <td data-label="Durata">Fino alla cancellazione dei dati del browser</td>
           </tr>
         </tbody>
       </table>
 
-      <h2 class="rv rv-d1">3. Cookie di terze parti</h2>
-      <p class="rv rv-d2">Al momento questo sito non utilizza cookie di terze parti. Qualora in futuro venissero introdotti servizi di analisi o marketing, questa pagina verra aggiornata e sara richiesto il consenso esplicito dell'utente.</p>
+      <h2 class="rv rv-d1">3. Servizi di terze parti</h2>
+      <p class="rv rv-d2">Le statistiche di visita sono raccolte con Cloudflare Web Analytics, che non usa cookie. La mappa interattiva di Google Maps si carica solo se premi &ldquo;Mostra la mappa&rdquo;: da quel momento Google può salvare propri cookie (<a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener">come Google usa i cookie</a>). Maggiori dettagli nella nostra <a href="/privacy">Privacy Policy</a>.</p>
+      <p class="rv rv-d2">Se in futuro introdurremo altri cookie che richiedono il consenso, aggiorneremo questa pagina e te lo chiederemo prima.</p>
 
       <h2 class="rv rv-d1">4. Come disabilitare i cookie</h2>
-      <p class="rv rv-d2">E possibile gestire le preferenze sui cookie direttamente dalle impostazioni del proprio browser. Di seguito i link alle guide dei principali browser:</p>
+      <p class="rv rv-d2">È possibile gestire le preferenze sui cookie direttamente dalle impostazioni del proprio browser. Di seguito i link alle guide dei principali browser:</p>
       <ul class="rv rv-d2">
         <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener">Google Chrome</a></li>
         <li><a href="https://support.mozilla.org/it/kb/protezione-antitracciamento-avanzata-firefox-desktop" target="_blank" rel="noopener">Mozilla Firefox</a></li>
@@ -203,7 +214,7 @@ const en = lang === 'en';
       </p>
 
       <h2 class="rv rv-d1">6. Aggiornamenti</h2>
-      <p class="rv rv-d2">Questa Cookie Policy puo essere aggiornata periodicamente. La data dell'ultimo aggiornamento e indicata in alto.</p>
+      <p class="rv rv-d2">Questa Cookie Policy può essere aggiornata periodicamente. La data dell'ultimo aggiornamento è indicata in alto.</p>
     </section>
     )}
 
