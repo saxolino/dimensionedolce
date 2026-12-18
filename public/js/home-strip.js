@@ -77,7 +77,7 @@
       const w = window.innerWidth;
       strip.querySelectorAll('img[loading="lazy"]').forEach((img) => {
         const r = img.getBoundingClientRect();
-        if (r.right > -w && r.left < 2 * w) img.loading = 'eager';
+        if (r.right > -w / 2 && r.left < 1.5 * w) img.loading = 'eager';
       });
     };
     setInterval(preload, 500);

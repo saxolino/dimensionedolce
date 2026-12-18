@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { fetchSanity } from '../lib/sanity';
 import { homePageQuery, menuPageQuery, siteSettingsQuery } from '../lib/queries';
 import { galleryRows, imageSet, menuSections } from '../lib/menu';
+import { foto } from '../lib/foto';
 import { contactFrom } from '../data/contact';
 import { businessLd, seoText } from '../lib/seo';
 import { stegaClean } from '@sanity/client/stega';
@@ -499,7 +500,7 @@ const description = en ? L.home.description : seoText(page?.seoDescription, L.ho
   <!-- ========== HERO — Logo only ========== -->
   <section class="hero" id="hero">
     <h1 class="hero__logo-full">
-      <img src="/assets/img/logo-completo.png" alt={L.home.logoAlt} width="332" height="532" fetchpriority="high">
+      <img {...foto('/assets/img/logo-completo.png')} alt={L.home.logoAlt} fetchpriority="high">
     </h1>
   </section>
 
@@ -508,10 +509,10 @@ const description = en ? L.home.description : seoText(page?.seoDescription, L.ho
     {rows.map((row, r) => (
       <div class="gal__view" data-pace={r === 0 ? '1' : '0.75'} data-dir={r === 0 ? 'left' : 'right'}>
         <div class="gal__track">
-          {row.map((item, i) => (
+          {row.map((item) => (
             <a class="gal__item" href={to(`/menu#${item.id}`)} draggable="false">
               <span class="gal__pic">
-                <img {...imageSet(item.image)} sizes="(max-width: 768px) 46vw, 340px" width="600" height="600" alt="" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" draggable="false">
+                <img {...imageSet(item.image)} sizes="(max-width: 768px) 46vw, 340px" width="600" height="600" alt="" loading="lazy" decoding="async" draggable="false">
               </span>
               <span class="gal__name">{item.name}</span>
             </a>
@@ -527,24 +528,24 @@ const description = en ? L.home.description : seoText(page?.seoDescription, L.ho
     <!-- GELATERIA: dark text + photo -->
     <div class="svc-block">
       <div class="svc-half svc-half--dark">
-        <h3 class="svc-half__title rv">{gelatoBlock.title}</h3>
+        <h2 class="svc-half__title rv">{gelatoBlock.title}</h2>
         <p class="svc-half__text rv rv-d1">{gelatoMessage || gelatoBlock.text}</p>
         {gelatoMessage
           ? <a href={to('/chi-siamo#dove-siamo')} class="svc-half__cta rv rv-d2">{L.home.visitUs}</a>
           : <a href={to('/menu#gelateria')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>}
       </div>
       <div class="svc-half svc-half--photo">
-        <img src="/assets/img/products/gelato-pistacchio.jpg" alt={L.home.gelato.alt} width="1500" height="841" style="object-position: 55% 50%" loading="lazy">
+        <img {...foto('/assets/img/products/gelato-pistacchio.jpg')} sizes="(max-width: 768px) 135vw, 90vw" alt={L.home.gelato.alt} style="object-position: 55% 50%" loading="lazy">
       </div>
     </div>
 
     <!-- PASTICCERIA: photo + white text -->
     <div class="svc-block">
       <div class="svc-half svc-half--photo">
-        <img src="/assets/img/home-pasticceria-tiramisu.webp" alt={L.home.pastry.alt} width="1254" height="1254" loading="lazy" style="object-position: 50% 30%">
+        <img {...foto('/assets/img/home-pasticceria-tiramisu.webp')} sizes="(max-width: 768px) 100vw, 50vw" alt={L.home.pastry.alt} loading="lazy" style="object-position: 50% 30%">
       </div>
       <div class="svc-half svc-half--bianco">
-        <h3 class="svc-half__title rv">{pastryTitle}</h3>
+        <h2 class="svc-half__title rv">{pastryTitle}</h2>
         <p class="svc-half__text rv rv-d1">
           {pastryText}
         </p>
@@ -555,24 +556,24 @@ const description = en ? L.home.description : seoText(page?.seoDescription, L.ho
     <!-- CAFFE: pistachio text + photo -->
     <div class="svc-block">
       <div class="svc-half svc-half--pistacchio">
-        <h3 class="svc-half__title rv">{coffeeTitle}</h3>
+        <h2 class="svc-half__title rv">{coffeeTitle}</h2>
         <p class="svc-half__text rv rv-d1">
           {coffeeText}
         </p>
         <a href={to('/menu#caffetteria')} class="svc-half__cta rv rv-d2">{L.home.seeMenu}</a>
       </div>
       <div class="svc-half svc-half--photo">
-        <img src="/assets/img/products/caffetteria.webp" alt={L.home.coffee.alt} loading="lazy">
+        <img {...foto('/assets/img/products/caffetteria.webp')} sizes="(max-width: 768px) 100vw, 50vw" alt={L.home.coffee.alt} loading="lazy">
       </div>
     </div>
 
     <!-- APERITIVO: photo + white text -->
     <div class="svc-block">
       <div class="svc-half svc-half--photo">
-        <img src="/assets/img/products/aperitivo.webp" alt={L.home.aperitivo.alt} loading="lazy">
+        <img {...foto('/assets/img/products/aperitivo.webp')} sizes="(max-width: 768px) 100vw, 50vw" alt={L.home.aperitivo.alt} loading="lazy">
       </div>
       <div class="svc-half svc-half--bianco">
-        <h3 class="svc-half__title rv">{aperitivoBlock.title}</h3>
+        <h2 class="svc-half__title rv">{aperitivoBlock.title}</h2>
         <p class="svc-half__text rv rv-d1">
           {aperitivoBlock.text}
         </p>
@@ -583,14 +584,14 @@ const description = en ? L.home.description : seoText(page?.seoDescription, L.ho
     <!-- EVENTI: dark text + photo -->
     <div class="svc-block">
       <div class="svc-half svc-half--dark">
-        <h3 class="svc-half__title rv">{eventsBlock.title}</h3>
+        <h2 class="svc-half__title rv">{eventsBlock.title}</h2>
         <p class="svc-half__text rv rv-d1">
           {eventsBlock.text}
         </p>
         <a href={to('/chi-siamo#contattaci')} class="svc-half__cta rv rv-d2">{L.home.book}</a>
       </div>
       <a href={to('/chi-siamo#contattaci')} class="svc-half svc-half--photo svc-half--eventi">
-        <img src="/assets/img/products/06_Torta_cuore_rossa_glossy.webp" alt={L.home.events.alt} width="900" height="1600" loading="lazy">
+        <img {...foto('/assets/img/products/06_Torta_cuore_rossa_glossy.webp')} sizes="(max-width: 768px) 100vw, 50vw" alt={L.home.events.alt} loading="lazy">
         <span class="svc-half__overlay">{L.home.book}</span>
       </a>
     </div>

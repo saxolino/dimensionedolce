@@ -2,6 +2,7 @@ import { stegaClean } from '@sanity/client/stega';
 import { MENU, type MenuItem, type MenuSection } from '../data/menu';
 import { menuEn } from '../i18n/menu-en';
 import type { Lang } from '../i18n/ui';
+import { foto } from './foto';
 
 const isPrice = (p: unknown): p is number => typeof p === 'number' && Number.isFinite(p);
 
@@ -16,15 +17,12 @@ export function priceLabel(item: MenuItem, lang: Lang = 'it'): string | undefine
 }
 
 /** Foto nella misura giusta per lo schermo: il telefono scarica la versione piccola. */
-export function imageSet(url: string): { src: string; srcset?: string } {
-  if (url.endsWith('-600.jpg')) {
-    return { src: url, srcset: `${url.replace('-600.jpg', '-400.jpg')} 400w, ${url} 600w` };
-  }
+export function imageSet(url: string): { src: string; srcset?: string; width?: number; height?: number } {
   if (url.startsWith('https://cdn.sanity.io/')) {
     const at = (w: number) => `${url}?w=${w}&fit=max&auto=format&q=75`;
     return { src: at(800), srcset: `${at(400)} 400w, ${at(800)} 800w` };
   }
-  return { src: url };
+  return foto(url);
 }
 
 function slugify(text: string, fallback: string): string {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { foto } from '../lib/foto';
 import { contactFrom, mapQuery } from '../data/contact';
 import { businessLd, seoText } from '../lib/seo';
 import { stegaClean } from '@sanity/client/stega';
@@ -808,22 +809,22 @@ const chefs: Chef[] = page?.chefs?.length
   <section class="cs-gal" style="padding-top:89px;">
     <div class="cs-gal__track" id="galTrack">
       <div class="cs-gal__item">
-        <img src="/assets/img/products/17_Trancio_tre_cioccolati.webp" alt="Trancio Tre Cioccolati" loading="lazy">
+        <img {...foto('/assets/img/products/17_Trancio_tre_cioccolati.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Trancio Tre Cioccolati" loading="eager" fetchpriority="high">
       </div>
       <div class="cs-gal__item">
-        <img src="/assets/img/products/11_Pera_trompe_loeil.webp" alt="Pera Trompe-l'oeil" loading="lazy">
+        <img {...foto('/assets/img/products/11_Pera_trompe_loeil.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Pera Trompe-l'oeil" loading="lazy">
       </div>
       <div class="cs-gal__item">
-        <img src="/assets/img/products/03_Bomboloni_allo_zucchero.webp" alt="Bomboloni allo Zucchero" loading="lazy">
+        <img {...foto('/assets/img/products/03_Bomboloni_allo_zucchero.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Bomboloni allo Zucchero" loading="lazy">
       </div>
       <div class="cs-gal__item">
-        <img src="/assets/img/products/10_Pera_al_cioccolato.webp" alt="Pera al Cioccolato" loading="lazy">
+        <img {...foto('/assets/img/products/10_Pera_al_cioccolato.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Pera al Cioccolato" loading="lazy">
       </div>
       <div class="cs-gal__item">
-        <img src="/assets/img/products/04_Pain_au_chocolat_spirale.webp" alt="Pain au Chocolat" loading="lazy">
+        <img {...foto('/assets/img/products/04_Pain_au_chocolat_spirale.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Pain au Chocolat" loading="lazy">
       </div>
       <div class="cs-gal__item">
-        <img src="/assets/img/products/18_Monoporzione_albicocca.webp" alt="Monoporzione all'Albicocca" loading="lazy">
+        <img {...foto('/assets/img/products/18_Monoporzione_albicocca.webp')} sizes="(max-width: 768px) 75vw, 33vw" alt="Monoporzione all'Albicocca" loading="lazy">
       </div>
     </div>
   </section>
@@ -853,7 +854,7 @@ const chefs: Chef[] = page?.chefs?.length
         <div class={`p-chef rv rv-d${i + 1}`}>
           {chef.portrait && (
             <div class="p-chef__portrait">
-              <img src={chef.portrait} alt={chef.name} loading="lazy" decoding="async">
+              <img {...foto(chef.portrait)} sizes="(max-width: 768px) 100vw, 50vw" alt={chef.name} loading="lazy" decoding="async">
             </div>
           )}
           <h3 class="p-chef__name">{chef.name}</h3>
@@ -891,7 +892,7 @@ const chefs: Chef[] = page?.chefs?.length
       </div>
       <div class="cs-where__map" id="whereMap">
         {/* L'immagine mostra la zona di Via San Giacomo: se cambia l'indirizzo va sostituita. */}
-        <img src="/assets/img/mappa-centobuchi.jpg" alt={L.about.mapAlt} width="900" height="780" loading="lazy">
+        <img {...foto('/assets/img/mappa-centobuchi.jpg')} sizes="(max-width: 768px) 100vw, 50vw" alt={L.about.mapAlt} loading="lazy">
         <button class="cs-contact__btn" type="button" id="showMap" data-src={`https://www.google.com/maps?q=${mapQuery(contact)}&output=embed`} data-title={L.about.mapTitle}>{L.about.showMap}</button>
         <span class="cs-where__credit">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span>
       </div>

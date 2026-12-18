@@ -1,0 +1,472 @@
+{
+ "/assets/img/products/menu/bar-01-iced-raspberry-latte-600.jpg": {
+  "w": 600,
+  "h": 599,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-02-bacio-mocha-600.jpg": {
+  "w": 599,
+  "h": 600,
+  "sizes": [
+   400,
+   599
+  ]
+ },
+ "/assets/img/products/menu/bar-03-spanish-latte-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-04-piccola-dubai-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-05-panettone-mocha-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-06-iced-choco-caramel-600.jpg": {
+  "w": 600,
+  "h": 599,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-07-gingerbread-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-08-espresso-tonic-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-09-desert-rose-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-10-cappuccino-freddo-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-11-amarena-veggie-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/bar-12-espresso-freddo-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-01-cubo-tre-cioccolati-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-02-tarte-tatin-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-03-cubo-pistacchio-e-lampone-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-04-bicchierino-malaga-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-05-bicchierino-tiramisu-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-06-incontro-limone-e-riso-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-07-armonia-carota-e-mango-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-08-finanziere-alla-nocciola-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-09-bigne-alla-crema-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-10-cubo-fondente-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-11-cubo-sacher-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-12-cannolo-siciliano-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-13-cannolo-sfoglia-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-14-baba-rum-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-15-diplomatico-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-16-tartelletta-caraibe-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-17-bigne-bianco-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-18-tartelletta-frutta-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-19-tartelletta-ananas-e-rosmarino-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-20-bigne-al-cioccolato-con-chantilly-allitaliana-e-caramello-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-21-eclair-gianduia-con-copertura-fondente-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-22-bigne-nocciola-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-23-souffle-al-caffe-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-24-souffle-al-cioccolato-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-25-souffle-alla-vaniglia-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-26-savarin-alle-nocciole-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-27-choco-banana-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-28-millefoglie-allitaliana-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-29-bicchierino-rose-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-30-bicchierino-mirtillo-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/products/menu/paste-31-tartelletta-amalfi-600.jpg": {
+  "w": 600,
+  "h": 600,
+  "sizes": [
+   400,
+   600
+  ]
+ },
+ "/assets/img/logo-completo.png": {
+  "w": 332,
+  "h": 532,
+  "sizes": [
+   332
+  ]
+ },
+ "/assets/img/home-pasticceria-tiramisu.webp": {
+  "w": 1254,
+  "h": 1254,
+  "sizes": [
+   480,
+   800,
+   1254
+  ]
+ },
+ "/assets/img/products/gelato-pistacchio.jpg": {
+  "w": 1500,
+  "h": 841,
+  "sizes": [
+   640,
+   1000,
+   1500
+  ]
+ },
+ "/assets/img/products/caffetteria.webp": {
+  "w": 1600,
+  "h": 1600,
+  "sizes": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/assets/img/products/aperitivo.webp": {
+  "w": 1254,
+  "h": 1254,
+  "sizes": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "/assets/img/products/06_Torta_cuore_rossa_glossy.webp": {
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   480,
+   800,
+   900
+  ]
+ },
+ "/assets/img/products/17_Trancio_tre_cioccolati.webp": {
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/products/11_Pera_trompe_loeil.webp": {
+  "w": 1254,
+  "h": 1254,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/products/03_Bomboloni_allo_zucchero.webp": {
+  "w": 1086,
+  "h": 1448,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/products/10_Pera_al_cioccolato.webp": {
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/products/04_Pain_au_chocolat_spirale.webp": {
+  "w": 1254,
+  "h": 1254,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/products/18_Monoporzione_albicocca.webp": {
+  "w": 900,
+  "h": 1600,
+  "sizes": [
+   480,
+   800
+  ]
+ },
+ "/assets/img/team/patrizio-evangelista.jpg": {
+  "w": 900,
+  "h": 1200,
+  "sizes": [
+   480,
+   800,
+   900
+  ]
+ },
+ "/assets/img/team/micozzi.jpg": {
+  "w": 900,
+  "h": 1200,
+  "sizes": [
+   480,
+   800,
+   900
+  ]
+ },
+ "/assets/img/mappa-centobuchi.jpg": {
+  "w": 900,
+  "h": 780,
+  "sizes": [
+   480,
+   900
+  ]
+ }
+}

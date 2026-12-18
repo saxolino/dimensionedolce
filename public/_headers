@@ -1,8 +1,9 @@
 # Cloudflare Pages: pagine sempre aggiornate, foto e file del sito in cache.
 # Sicurezza: niente "sniffing" dei file, referrer ridotto, niente fotocamera/microfono/posizione,
 # altri siti non possono mostrare queste pagine dentro le loro (truffe), sempre connessione sicura (https).
+# Le pagine sono già "sempre aggiornate" di serie su Cloudflare: non ripeterlo qui sotto,
+# altrimenti si somma alla regola di /assets e le foto non restano mai in memoria.
 /*
-  Cache-Control: public, max-age=0, must-revalidate
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

@@ -105,6 +105,13 @@ const it = {
     country: 'Italia',
   },
 
+  notFound: {
+    title: 'Pagina non trovata | Dimensione Dolce',
+    h1: 'Pagina non trovata',
+    text: 'La pagina che cerchi non esiste o è stata spostata.',
+    home: 'Torna alla home',
+  },
+
   legal: { updated: 'Ultimo aggiornamento: 3 aprile 2026' },
 };
 
@@ -193,6 +200,13 @@ const en: Dict = {
     days: { 'Tutti i giorni': 'Every day', 'Mercoledì': 'Wednesday' },
     closed: 'closed',
     country: 'Italy',
+  },
+
+  notFound: {
+    title: 'Page not found | Dimensione Dolce',
+    h1: 'Page not found',
+    text: 'The page you are looking for does not exist or has been moved.',
+    home: 'Back to the home page',
   },
 
   legal: { updated: 'Last updated: 3 April 2026' },

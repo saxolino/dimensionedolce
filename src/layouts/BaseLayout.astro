@@ -13,14 +13,17 @@ interface Props {
   jsonLd?: object[];
   /** Lingua della pagina: italiano (predefinito) o inglese, sotto /en/. */
   lang?: Lang;
+  /** Pagina di errore: non ha un indirizzo proprio, IT | EN portano alla home. */
+  notFound?: boolean;
 }
 
-const { title, description, preview = false, heroLogo = false, jsonLd = [], lang = 'it' } = Astro.props;
+const { title, description, preview = false, heroLogo = false, jsonLd = [], lang = 'it', notFound = false } = Astro.props;
 const L = t(lang);
 const to = (path: string) => localePath(lang, path);
-const page = basePath(Astro.url.pathname);
+const page = notFound ? '/' : basePath(Astro.url.pathname);
 const canonical = `${SITE_URL}${localePath(lang, page)}`;
 const alternates = { it: `${SITE_URL}${localePath('it', page)}`, en: `${SITE_URL}${localePath('en', page)}` };
+const FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap';
 const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`;
 ---
 <!DOCTYPE html>
@@ -30,10 +33,12 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={canonical}>
-  <link rel="alternate" hreflang="it" href={alternates.it}>
-  <link rel="alternate" hreflang="en" href={alternates.en}>
-  <link rel="alternate" hreflang="x-default" href={alternates.it}>
+  {!notFound && <>
+    <link rel="canonical" href={canonical}>
+    <link rel="alternate" hreflang="it" href={alternates.it}>
+    <link rel="alternate" hreflang="en" href={alternates.en}>
+    <link rel="alternate" hreflang="x-default" href={alternates.it}>
+  </>}
   {preview && <meta name="robots" content="noindex">}
 
   <meta property="og:type" content="website">
@@ -64,7 +69,9 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`;
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- I caratteri non bloccano la pagina: il testo appare subito. -->
+  <link rel="stylesheet" href={FONTS} media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href={FONTS}></noscript>
   <link rel="stylesheet" href="/css/shared.css">
 </head>
 <body>
@@ -100,7 +107,7 @@ const shareImage = `${SITE_URL}/assets/img/og-dimensione-dolce-logo.jpg`;
   <div class="mob-overlay" id="mobOverlay"></div>
   <nav class="mob-sidebar" id="mobSidebar">
     <div class="mob-sidebar__header">
-      <a href={to('/')} aria-label={L.nav.home}><img src="/assets/img/logo-dimensione-dolce-light.png" alt="" class="mob-sidebar__brand-img"></a>
+      <a href={to('/')} aria-label={L.nav.home}><img src="/assets/img/logo-dimensione-dolce-light.png" alt="" class="mob-sidebar__brand-img" width="176" height="119"></a>
       <button class="mob-sidebar__close" id="mobClose" aria-label={L.nav.close}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
