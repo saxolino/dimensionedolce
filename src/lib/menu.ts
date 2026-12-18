@@ -111,14 +111,37 @@ function menuSectionsIt(page: any): MenuSection[] {
   }).map(onlyWithPhoto));
 }
 
-/** Striscia della Home: tutti i prodotti del menu con una foto, in due righe, mescolando le sezioni. */
-export function galleryRows(sections: MenuSection[]): [MenuItem[], MenuItem[]] {
-  const mixed = sections
-    .flatMap((s) => {
-      const withPhoto = s.items.filter((item) => item.image);
-      return withPhoto.map((item, i) => ({ item, at: (i + 0.5) / withPhoto.length }));
-    })
+/** Distribuisce i gruppi in modo regolare: due prodotti dello stesso tipo non finiscono vicini. */
+function spread(groups: MenuItem[][]): MenuItem[] {
+  return groups
+    // Ogni gruppo parte da un punto diverso, così la riga resta varia anche dove ricomincia.
+    .flatMap((g, k) => g.map((item, i) => ({ item, at: (i + ((k * 0.618 + 0.5) % 1)) / g.length })))
     .sort((a, b) => a.at - b.at)
     .map((x) => x.item);
-  return [mixed.filter((_, i) => i % 2 === 0), mixed.filter((_, i) => i % 2 === 1)];
+}
+
+/**
+ * Striscia della Home: ogni prodotto del menu con una foto compare una volta sola, in due righe.
+ * I prodotti che si somigliano (stesso tipo: "Bicchierino", "Cubo"…, oppure i drink) sono alternati tra le righe e distanziati.
+ */
+export function galleryRows(sections: MenuSection[]): [MenuItem[], MenuItem[]] {
+  const kinds = new Map<string, MenuItem[]>();
+  const seen = new Set<string>();
+  for (const s of sections) {
+    for (const item of s.items) {
+      if (!item.image || seen.has(item.image)) continue;
+      seen.add(item.image);
+      const kind = s.id === 'pasticceria' ? stegaClean(item.name).trim().split(/\s+/)[0].toLowerCase() : s.id;
+      kinds.set(kind, [...(kinds.get(kind) ?? []), item]);
+    }
+  }
+  const rows: MenuItem[][][] = [[], []];
+  const single: MenuItem[][] = [[], []];
+  let next = 0;
+  for (const items of kinds.values()) {
+    const parts: MenuItem[][] = [[], []];
+    for (const item of items) parts[next++ % 2].push(item);
+    parts.forEach((part, r) => (part.length === 1 ? single[r].push(part[0]) : part.length && rows[r].push(part)));
+  }
+  return [spread([...rows[0], single[0]]), spread([...rows[1], single[1]])];
 }

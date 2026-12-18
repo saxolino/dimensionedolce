@@ -51,7 +51,7 @@ const it = {
     pastry: {
       title: 'Pasticceria e prodotti artigianali',
       text: 'Un incontro tra gusto, tradizione e creatività, in una selezione di dolci pensata per ogni occasione. Preparati freschi e con cura, accompagnano la colazione, le pause della giornata e i momenti da condividere.',
-      alt: 'Finanziere alla Nocciola',
+      alt: 'Bicchierino Tiramisù',
     },
     coffee: {
       title: 'Caffetteria e coffee drink',
@@ -141,7 +141,7 @@ const en: Dict = {
     pastry: {
       title: 'Pastries and artisan treats',
       text: 'Where taste, tradition and creativity meet, in a selection of sweets for every occasion. Made fresh and with care, they go with breakfast, the breaks in your day and the moments worth sharing.',
-      alt: 'Hazelnut financier',
+      alt: 'Tiramisù in a chocolate cup',
     },
     coffee: {
       title: 'Coffee and coffee drinks',

@@ -29,7 +29,7 @@
     };
 
     let x = 0, velocity = 0, last = 0, raf = 0;
-    let hovering = false, focused = false, dragging = false;
+    let hovering = false, focused = false, dragging = false, placed = false;
 
     const draw = () => {
       if (period > 0) x = ((x % period) + period) % period;
@@ -38,14 +38,15 @@
     const frame = (now) => {
       const dt = Math.min(50, now - last) / 1000;
       last = now;
-      if (!period) measure();
+      if (!period) { measure(); place(); }
       if (!dragging && period) {
         if (Math.abs(velocity) > 8) {
           x += velocity * dt;
           velocity *= Math.exp(-3 * dt);
         } else {
           velocity = 0;
-          if (!hovering && !focused) x += dir * pace * (view.clientWidth < 769 ? 46 : 64) * dt;
+          // Con il mouse sopra rallenta, così si può cliccare, ma non si blocca mai.
+          if (!focused) x += dir * pace * (hovering ? 0.3 : 1) * (view.clientWidth < 769 ? 46 : 64) * dt;
         }
         draw();
       }
@@ -54,8 +55,20 @@
     const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 
+    // Ogni visita parte da un prodotto diverso.
+    const place = () => {
+      if (placed || !period) return;
+      placed = true;
+      x = originals[Math.floor(Math.random() * originals.length)].offsetLeft - originals[0].offsetLeft;
+      draw();
+    };
+
     measure();
-    new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(view);
+    place();
+    // Conta solo l'ultimo avviso: scorrendo in fretta ne arrivano più di uno insieme.
+    new IntersectionObserver((entries) => (entries[entries.length - 1].isIntersecting ? start() : stop())).observe(view);
+    // Tornando alla pagina con "indietro" la striscia riparte.
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { hovering = dragging = focused = false; pointer = null; } });
     window.addEventListener('resize', () => { measure(); draw(); }, { passive: true });
 
     // Le foto si caricano poco prima di entrare in vista, da entrambi i lati.
