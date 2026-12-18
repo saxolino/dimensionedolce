@@ -5,5 +5,7 @@ export const COMPANY = {
   /** Partita IVA, codice fiscale e numero di iscrizione al Registro Imprese coincidono. */
   vat: '02584920447',
   rea: 'AP-309664',
+  /** Capitale sottoscritto (visura). Aggiungere "i.v." quando è confermato che è interamente versato. */
+  capital: { it: '€ 4.000,00', en: '€4,000.00' },
   pec: 'dep2025srl@pec.it',
 };
