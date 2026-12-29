@@ -18,7 +18,7 @@ export const CONTACT: Contact = {
   phone: '+39 0735 363323',
   phoneHref: 'tel:+390735363323',
   hours: [
-    { days: '', time: '6:00–20:00' },
+    { days: '', time: '6h–20h' },
     { days: 'Chiuso il mercoledì', time: '' },
   ],
 };
