@@ -1,6 +1,6 @@
 import { stegaClean } from '@sanity/client/stega';
 import { COMPANY } from '../data/company';
-import { type Contact } from '../data/contact';
+import { CONTACT, type Contact } from '../data/contact';
 import type { MenuItem, MenuSection } from '../data/menu';
 import type { Lang } from '../i18n/ui';
 
@@ -37,6 +37,7 @@ export function menuDescription(sections: MenuSection[], lang: Lang = 'it'): str
   return full.length <= 200 ? full : base;
 }
 
+const DAYS_OPEN = ['Monday', 'Tuesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 export function businessLd(contact: Contact) {
   return {
@@ -58,6 +59,10 @@ export function businessLd(contact: Contact) {
       addressRegion: contact.province,
       addressCountry: 'IT',
     },
+    // Solo con gli orari del sito: se vengono cambiati nel CMS non pubblichiamo dati non aggiornati.
+    ...(contact.hours === CONTACT.hours
+      ? { openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS_OPEN, opens: '06:00', closes: '20:00' }] }
+      : {}),
     hasMenu: `${SITE_URL}/menu`,
     sameAs: ['https://instagram.com/dimensionedolce'],
   };

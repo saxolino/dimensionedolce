@@ -83,9 +83,9 @@ const it = {
   },
 
   about: {
-    title: 'Chi siamo, contatti e indirizzo | Dimensione Dolce',
-    description: (street: string, city: string, phone: string) =>
-      `Il team di Dimensione Dolce, dove siamo e come contattarci: ${street}, ${city}. Tel. ${phone}.`,
+    title: 'Chi siamo, orari e indirizzo | Dimensione Dolce',
+    description: (street: string, city: string, hours: string, phone: string) =>
+      `Il team di Dimensione Dolce, dove siamo e come contattarci: ${street}, ${city}. ${hours}. Tel. ${phone}.`,
     sections: 'Sezioni della pagina',
     welcomeTitle: 'Benvenuti nella nostra dimensione',
     welcomeText: 'Un luogo dove il piacere della dolcezza si incontra con il tempo di una pausa. Nel nostro laboratorio, pasticceria e gelato nascono da ingredienti selezionati e lavorazioni artigianali, insieme a caffè e specialità pensate per la colazione e per i piccoli momenti della giornata. Dalla pausa quotidiana alle occasioni da celebrare, con torte personalizzate e catering per eventi, accompagniamo ogni momento con gusto e qualità.',
@@ -181,9 +181,9 @@ const en: Dict = {
   },
 
   about: {
-    title: 'About us, contact and address | Dimensione Dolce',
-    description: (street: string, city: string, phone: string) =>
-      `Meet the Dimensione Dolce team, find us and get in touch: ${street}, ${city}. Tel. ${phone}.`,
+    title: 'About us, opening hours and address | Dimensione Dolce',
+    description: (street: string, city: string, hours: string, phone: string) =>
+      `Meet the Dimensione Dolce team, find us and get in touch: ${street}, ${city}. ${hours}. Tel. ${phone}.`,
     sections: 'Page sections',
     welcomeTitle: 'Welcome to our world',
     welcomeText: 'A place where the pleasure of something sweet meets the time for a break. In our workshop, pastries and gelato are made by hand from selected ingredients, alongside coffee and specialities for breakfast and the small moments of the day. From everyday breaks to occasions worth celebrating, with custom cakes and event catering, we make every moment taste good.',
