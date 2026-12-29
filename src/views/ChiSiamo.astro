@@ -30,9 +30,9 @@ const welcomeTitle = (!en && home?.benvenuti?.title) || WELCOME.title;
 const role = (r: string) => L.about.roles[stegaClean(r)] || r;
 const days = (d: string) => L.about.days[stegaClean(d)] || d;
 const time = (x: string) => (stegaClean(x) === 'chiuso' ? L.about.closed : x);
-/** "Aperto 6h–20h", "Chiuso il mercoledì"; dal CMS anche "Lunedì: 6:00–20:00". */
+/** "6:00–20:00", "Chiuso il mercoledì"; dal CMS anche "Lunedì: 6:00–20:00". */
 const hoursLine = (h: { days: string; time: string }) =>
-  !h.time ? days(h.days) : `${days(h.days)}${stegaClean(h.days) === 'Aperto' ? '' : ':'} ${time(h.time)}`;
+  !h.time ? days(h.days) : !h.days ? time(h.time) : `${days(h.days)}: ${time(h.time)}`;
 
 type Chef = { name: string; role: string; bio?: string; portrait?: string };
 
@@ -56,7 +56,7 @@ const chefs: Chef[] = page?.chefs?.length
   lang={lang}
   title={en ? L.about.title : seoText(page?.seoTitle, L.about.title)}
   description={(() => {
-    const generated = L.about.description(contact.street, contact.locality, contact.hours.map(hoursLine).join('. '), contact.phone);
+    const generated = L.about.description(contact.street, contact.locality, `${L.about.hours}: ${contact.hours.map(hoursLine).join('. ')}`, contact.phone);
     return en ? generated : seoText(page?.seoDescription, generated);
   })()}
   jsonLd={[businessLd(contact)]}
